@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "chunk": "_next/static/chunks/01b_t0fc0elm5.js",
+      "hash": "c520ebe5ea0664ff25477ca86eae4a3620750d975537b750a27736ef18805745",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        },
+        {
+          "file": "pages/invites.js",
+          "hash": "0ba5abaf56598f759c3581425f65d21c561c2d172aac897d8d664ba9dfa7e67f",
+          "data": [],
+          "start": 39886,
+          "end": 82384
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/0me_6gbxle45b.js",
+      "hash": "c39155e5c4a25af7b4ddf32ecf2e3ec7b4376e2b6a4703778fa01e91423aba0a",
+      "replacements": [
+        {
+          "file": "state/demo-store.js",
+          "hash": "4ad2420926d0b1d57d1e56043c48288214c70bc39c4d494d9bab7f64e440ea1f",
+          "data": [
+            {
+              "name": "jobs",
+              "file": "data/jobs.js",
+              "hash": "2a5f023f8c2a8da4d38a4a57292d4526b63f2251cd835f1fa4fc2c0a8d106f44"
+            },
+            {
+              "name": "shifts",
+              "file": "data/shifts.js",
+              "hash": "64ab1f8e90b3734346729113d4f40a0a6a84ea3279bb63643de338ad20e964e7"
+            },
+            {
+              "name": "invitations",
+              "file": "data/invitations.js",
+              "hash": "dea78f13b546c63444e7a3b25deabb0e6f5270313c16e024fe797a49db27710d"
+            },
+            {
+              "name": "messages",
+              "file": "data/messages.js",
+              "hash": "a8f3255c389dce7292a261797766e26fe5d74a738e72655a5594868d341c5e94"
+            },
+            {
+              "name": "wallet",
+              "file": "data/wallet.js",
+              "hash": "edd9906d9b1b6b9deed4cb77fe93a02600ea3e5b639c69c2b24d1a220a294324"
+            },
+            {
+              "name": "profile",
+              "file": "data/profile.js",
+              "hash": "e722d873b445369ed6ec7bc29765ad18566ca53be03eca9ecd7190e21ccbaa1f"
+            },
+            {
+              "name": "applicants",
+              "file": "data/applicants.js",
+              "hash": "62a4785c4b0853326d2fd1d5451f39e498626afee6b17fd597cc8a9fd8a73e2c"
+            },
+            {
+              "name": "disputes",
+              "file": "data/disputes.js",
+              "hash": "75682039739fee1b21f4d25d0f394d1fea1723c4ba3b1e95b812e6764a547d5a"
+            }
+          ],
+          "start": 259,
+          "end": 21314
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/0t5_-y_yjccau.js",
+      "hash": "e28dbf22152b755573a26b7c5daacae9732084c9a47fae69691c977806237687",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        },
+        {
+          "file": "pages/shifts.js",
+          "hash": "eadb78d554f118daf3ffd5aba138a50805a4859d52935907e14f3572c34cade3",
+          "data": [],
+          "start": 39886,
+          "end": 84415
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/0terahuc71xx_.js",
+      "hash": "b75bed2e5f1a25a221ee0d332ae1e814fa77ca3bd021d720d1b251e27439680c",
+      "replacements": [
+        {
+          "file": "pages/error.js",
+          "hash": "19ac727384a4fe95e90b29b2f87b3ca5a55ceb2d0fc921238ab34a34ade2c84e",
+          "data": [],
+          "start": 118,
+          "end": 819
+        },
+        {
+          "file": "components/error-fallback.js",
+          "hash": "9edfbe863e08f5ea9cd3f81ef7ff759514fcf98332d65853d5c5ccb629454f97",
+          "data": [],
+          "start": 826,
+          "end": 9093
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/0w6uk9_0gds7c.js",
+      "hash": "6871454741cb93874bcb0123a735fe372d6147cb31532cdbe15ad8a754075c51",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/12542czrkd0n9.js",
+      "hash": "07bdb0fc81c8ec302b52a33146460d3931d6607a722e0befb9ad650072d91c5c",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        },
+        {
+          "file": "pages/messages.js",
+          "hash": "e670316f3a898ed228eef5479d61221253630f76727af28b26c271e0e66d9ca2",
+          "data": [],
+          "start": 39886,
+          "end": 87032
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/17xs14pimhq73.js",
+      "hash": "cae5df40cfb805949cdbb5925772720df2a1bc7c907ba900b0201c9407535bb1",
+      "replacements": [
+        {
+          "file": "pages/disputes.js",
+          "hash": "b5a86bff7cca06449d9726008ed7e5bae9b22e9bc776ed070634430cb1ca0018",
+          "data": [],
+          "start": 118,
+          "end": 56516
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/1gqm7348fjkax.js",
+      "hash": "267059635faf8af9c272c54cb45d787218a4b86ad7442e6efbe46743259b7cab",
+      "replacements": [
+        {
+          "file": "pages/job-detail.js",
+          "hash": "21065b7c8749d25e540f5c3cc0dfee192ed60aa22aaf7f1c8083e3d1dd20eded",
+          "data": [],
+          "start": 118,
+          "end": 100979
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/1ngfl2z8x-kw1.js",
+      "hash": "35c02a551ae4960852bd6d39ff2a34e92258a7e5619a474e19fe4edb3016cf49",
+      "replacements": [
+        {
+          "file": "pages/global-error.js",
+          "hash": "b22e2d3769b04c7bc955543eaf45d5068e7e92f97b6ad19d1dd37af44b7bb936",
+          "data": [],
+          "start": 118,
+          "end": 1357
+        },
+        {
+          "file": "components/error-fallback.js",
+          "hash": "9edfbe863e08f5ea9cd3f81ef7ff759514fcf98332d65853d5c5ccb629454f97",
+          "data": [],
+          "start": 1364,
+          "end": 9631
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/1sbal-dv7o6eu.js",
+      "hash": "ce031ae995cd9c589a72dc79f19fd29bfab162135dcec854c801f05185ac0f97",
+      "replacements": [
+        {
+          "file": "pages/shift-detail.js",
+          "hash": "b04a2eefc3302f5d3366d77676b9dae3f468fa8a0f9d1128abefdfe6920988c9",
+          "data": [],
+          "start": 118,
+          "end": 135860
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/1zaejljbpdvae.js",
+      "hash": "7fb3eedf6cec38c280d3699374bad2b30f515115e67658541e649792df93ca1d",
+      "replacements": [
+        {
+          "file": "pages/entry-flow.js",
+          "hash": "986627c3134c8d8cc403a16c34acacf5121d2041968e0907bce23a43bc996342",
+          "data": [],
+          "start": 118,
+          "end": 110817
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/23nhotd3x_6xg.js",
+      "hash": "f5793d675da54aca13ea4d8aedc4ebfe8f757cadcecba34793c09082e7349cb6",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        },
+        {
+          "file": "pages/me.js",
+          "hash": "5539eb1020fd2fb8fce8315db4dd8dc21920bbe95cf402043eb8a9c5bf24d8db",
+          "data": [],
+          "start": 39885,
+          "end": 89764
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/2o7ketxd0hy_j.js",
+      "hash": "005e3fc918f39dcddd46cf7a51ac7412825e85bc63d563c71e9b82f1f3cc359f",
+      "replacements": [
+        {
+          "file": "components/app-shell.js",
+          "hash": "3deaa5b9c6eb9fc5165f1075d19c211870bfa0982e301ec9eb0d78de557ee386",
+          "data": [],
+          "start": 118,
+          "end": 39879
+        },
+        {
+          "file": "components/job-card.js",
+          "hash": "4ba85550334a4bbcebdbd0617c482f4f2882bdf50b14a975a0d6fc44eae5f3a1",
+          "data": [],
+          "start": 39886,
+          "end": 57115
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/3_zyvd-ngvj2x.js",
+      "hash": "ee272d5e3f239d50e579f9d95f742e479e544341c3cbd5d5c394ca18cb583f07",
+      "replacements": [
+        {
+          "file": "pages/jobs.js",
+          "hash": "7a3cc958fb77f9c9a3e52bd6a29686135219ce33ad3c4739acdde6cc86389a56",
+          "data": [],
+          "start": 118,
+          "end": 78076
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/3gn2krk1bnznr.js",
+      "hash": "d011a109912558e8452727315ba6eb6cdd9107096cef48e9b6871a143e15c37e",
+      "replacements": [
+        {
+          "file": "components/ui.js",
+          "hash": "16ace40368f75a94438270ac1d4e9969593893b923a9d0c63fdab26a55b8f5b9",
+          "data": [],
+          "start": 124,
+          "end": 62027
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/3jf2vmmwc7_hn.js",
+      "hash": "f8a91dd7255872dbae9c8c42cf1f454e7d2b2ca7ff0ca8191a84ae10677ec4d9",
+      "replacements": [
+        {
+          "file": "pages/me-sections.js",
+          "hash": "99789438f7dcaf98ee1104aa38226c0aa424bb0e47e712f84e23b8653838e58a",
+          "data": [],
+          "start": 118,
+          "end": 173746
+        }
+      ]
+    },
+    {
+      "chunk": "_next/static/chunks/42qvtpezr7rz9.js",
+      "hash": "de472f5e731b9ee9297cfd863bc488ba2848202f84d067d87364c4a527b64be3",
+      "replacements": [
+        {
+          "file": "pages/employer.js",
+          "hash": "12f6c28292fcfefa17abe13ef14ae8f7726fcf8300abc5d081e31f853326ae10",
+          "data": [],
+          "start": 118,
+          "end": 144213
+        }
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "chunk": "_next/static/chunks/277ceev7ie-hw.css",
+      "hash": "520d7872fae918c212840215298e9063c487b4932bfffd4e6dacbec9181bdd68",
+      "theme": {
+        "file": "styles/theme.css",
+        "hash": "4675315635b1bfe0457dd963b2518127443c1c36f1b80b50981498613d30c8a0"
+      },
+      "source": {
+        "file": "styles/app.css",
+        "hash": "cbd7af3349f28276ff5a84a3c98b855a30cff46153916a2adb388623971b283f"
+      }
+    },
+    {
+      "chunk": "_next/static/chunks/3vatdw6clerph.css",
+      "hash": "65211f135a87b0525afbbc9cdf3bf18691c74826b89228668b255ffdb10e2344",
+      "source": {
+        "file": "styles/3vatdw6clerph.css",
+        "hash": "3682dfa0410596fb7ccc031294738b6a2d4a4488acfbcef8e1030daf2e3d9bf1"
+      }
+    }
+  ]
+}

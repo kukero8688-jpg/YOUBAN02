@@ -1,0 +1,5 @@
+/dist/
+/dist-pages/
+/node_modules/
+__pycache__/
+.DS_Store

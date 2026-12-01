@@ -1,0 +1,224 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0terahuc71xx_.js"
+3:"/_next/static/chunks/39tr8-7yuq8y5.js"
+4:I[92842,["$2","$3"],"default"]
+5:I[23341,["$2","$3"],"default"]
+6:I[86425,["$2","$3"],"default"]
+e:I[1461,["$2","$3"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[1461,["$2","$3"],"$11"]
+14:"MetadataBoundary"
+15:I[1461,["$2","$3"],"$14"]
+17:"/_next/static/chunks/1ngfl2z8x-kw1.js"
+18:I[24839,["$17","$3"],"default"]
+:HL["/_next/static/chunks/277ceev7ie-hw.css","style"]
+:HL["/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.3xdfs0-p_zi4c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ibm_plex_mono_latin_500_normal-s.p.11q3guvgd1r20.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ibm_plex_sans_latin_400_normal-s.p.1xf5nwxyfigak.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ibm_plex_sans_latin_500_normal-s.p.2i4a1iuj6lbvw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ibm_plex_sans_latin_600_normal-s.p.2ovda_azncp9b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+7:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Ld",[["$","script","script-0",{"src":"/_next/static/chunks/2o7ketxd0hy_j.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3gn2krk1bnznr.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1gqm7348fjkax.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+b:[["children",{"s":{"n":"id","t":"d","k":"job-5","s":[]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Qc"}]]
+a:[["children",{"s":"jobs","h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Qb"}]]
+8:[["children",{"s":"(root)","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/277ceev7ie-hw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0me_6gbxle45b.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/394h086drae9m.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/39tr8-7yuq8y5.js","async":true,"nonce":"$undefined"}]],"$L9"]}],"p":false,"v":null},"c":"$Qa"}]]
+0:{"P":null,"c":["","jobs","job-5",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$5","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0terahuc71xx_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/39tr8-7yuq8y5.js","async":true,"nonce":"$undefined"}]],"template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/277ceev7ie-hw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"34gXzpKwUV_dOCKMVUnWx"}
+19:"/_next/static/chunks/0me_6gbxle45b.js"
+1a:"/_next/static/chunks/394h086drae9m.js"
+1b:"/_next/static/chunks/2o7ketxd0hy_j.js"
+1c:"/_next/static/chunks/3gn2krk1bnznr.js"
+1d:"/_next/static/chunks/1gqm7348fjkax.js"
+1e:I[42235,["$19","$1a","$3","$1b","$1c","$1d"],"AppShell"]
+1f:I[42418,["$19","$1a","$3","$1b","$1c","$1d"],"JobDetailScreen"]
+7:C
+d:["$","$L1e",null,{"data-source-location":"src/app/(root)/jobs/[id]/page.tsx:20:5","data-source-stack":"{\"fileName\":\"src/app/(root)/jobs/[id]/page.tsx\",\"lineNumber\":20,\"columnNumber\":5,\"endLine\":22,\"endColumn\":16,\"elementType\":\"AppShell\",\"tagName\":\"appshell\",\"attributes\":[],\"hasChildren\":true,\"parentElement\":null}","data-element-type":"AppShell","data-line-number":"20","data-real-file":"src/app/(root)/jobs/[id]/page.tsx","data-real-line":"20","data-real-column":"5","data-injected-source":"enter-next","children":["$","$L1f",null,{"data-source-location":"src/app/(root)/jobs/[id]/page.tsx:21:7","data-source-stack":"{\"fileName\":\"src/app/(root)/jobs/[id]/page.tsx\",\"lineNumber\":21,\"columnNumber\":7,\"endLine\":21,\"endColumn\":37,\"elementType\":\"JobDetailScreen\",\"tagName\":\"jobdetailscreen\",\"attributes\":[{\"name\":\"jobId\",\"hasValue\":true,\"line\":21,\"column\":23}],\"hasChildren\":false,\"parentElement\":\"AppShell\"}","data-element-type":"JobDetailScreen","data-line-number":"21","data-real-file":"src/app/(root)/jobs/[id]/page.tsx","data-real-line":"21","data-real-column":"7","data-injected-source":"enter-next","jobId":"job-5"}]}]
+21:I[66412,["$19","$1a","$3"],"I18nProvider"]
+22:I[5414,["$19","$1a","$3"],"Providers"]
+9:["$","html",null,{"lang":"zh-Hant","dir":"ltr","data-enter-public-root":"$undefined","children":[["$","head",null,{"children":["$L20",null]}],["$","body",null,{"data-source-location":"src/app/(root)/layout.tsx:36:7","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":36,\"columnNumber\":7,\"endLine\":50,\"endColumn\":14,\"elementType\":\"body\",\"tagName\":\"body\",\"attributes\":[{\"name\":\"className\",\"hasValue\":true,\"line\":36,\"column\":12}],\"hasChildren\":true,\"parentElement\":\"html\"}","data-element-type":"body","data-line-number":"36","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"36","data-real-column":"7","data-injected-source":"enter-next","className":"NYpNHa_variable x78UNa_variable min-h-screen bg-background font-sans text-foreground antialiased","children":[["$","a",null,{"data-source-location":"src/app/(root)/layout.tsx:37:9","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":37,\"columnNumber\":9,\"endLine\":42,\"endColumn\":13,\"elementType\":\"a\",\"tagName\":\"a\",\"attributes\":[{\"name\":\"href\",\"hasValue\":true,\"line\":38,\"column\":10},{\"name\":\"className\",\"hasValue\":true,\"line\":39,\"column\":10}],\"hasChildren\":true,\"parentElement\":\"body\"}","data-element-type":"a","data-line-number":"37","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"37","data-real-column":"9","data-injected-source":"enter-next","href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper focus:outline-none focus:ring-2 focus:ring-ring","children":"跳到主要內容"}],["$","$L21",null,{"data-source-location":"src/app/(root)/layout.tsx:43:9","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":43,\"columnNumber\":9,\"endLine\":47,\"endColumn\":24,\"elementType\":\"I18nProvider\",\"tagName\":\"i18nprovider\",\"attributes\":[{\"name\":\"lang\",\"hasValue\":true,\"line\":43,\"column\":22},{\"name\":\"dictionary\",\"hasValue\":true,\"line\":43,\"column\":34}],\"hasChildren\":true,\"parentElement\":\"body\"}","data-element-type":"I18nProvider","data-line-number":"43","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"43","data-real-column":"9","data-injected-source":"enter-next","lang":"zh-Hant","dictionary":{"common.appName":"有班","nav.skip":"跳到主要內容","home.hero.title":"今天有空，就有班","home.hero.subtitle":"找班、應徵、報到、下工、領薪，一次看懂。","seo.home.title":"今天有空，就有班","seo.home.description":"打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。","seo.jobs.title":"找班","seo.jobs.description":"今日可上班、附近與推薦職缺，依日期、時段、距離、時薪與排序篩選適合的打工班次。","seo.job-detail.title":"職缺詳情","seo.job-detail.description":"查看職缺的日期時段、時薪與預估薪資、工作內容、交通方式、服裝攜帶物與保障狀態。","seo.invites.title":"邀請","seo.invites.description":"曾合作店家的回任邀請、收藏店家優先邀請與技能推薦，接受或婉拒都在這裡。","seo.shifts.title":"上工","seo.shifts.description":"已錄取班次的行前確認、到店報到、上工中狀態、下工打卡與工時確認。","seo.shift-detail.title":"班次詳情","seo.shift-detail.description":"單一班次的行前資訊、取消規則、QR 報到、上工與下工流程、評價與薪資狀態。","seo.messages.title":"訊息","seo.messages.description":"已配對店家的對話、應徵結果與班前提醒等系統通知，以及客服支援。","seo.me.title":"我的","seo.me.description":"錢包與提領、信任檔案、個人資料、可上工偏好、加保保障中心、通知與隱私設定。","seo.me-section.title":"我的設定","seo.me-section.description":"錢包、信任檔案、個人資料、可上工時段、保障中心、通知與隱私等紀錄與設定。","seo.employer.title":"商家後台","seo.employer.description":"店家發布職缺、審視應徵者信任摘要、產生當日報到 QR、確認工時與回報未到。","seo.disputes.title":"爭議與申訴","seo.disputes.description":"未到回報、工時與現場不符的申訴流程、證據比對與平台處理原則說明。","notFound.title":"找不到這個頁面","notFound.actions.backHome":"回到有班"},"children":["$","$L22",null,{"data-source-location":"src/app/(root)/layout.tsx:44:11","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":44,\"columnNumber\":11,\"endLine\":46,\"endColumn\":23,\"elementType\":\"Providers\",\"tagName\":\"providers\",\"attributes\":[],\"hasChildren\":true,\"parentElement\":\"I18nProvider\"}","data-element-type":"Providers","data-line-number":"44","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"44","data-real-column":"11","data-injected-source":"enter-next","children":"$L23"}]}],"$L24","$L25"]}]]}]
+26:I[12694,["$19","$1a","$3"],"DemoProvider"]
+27:I[746,["$19","$1a","$3"],"EnterAnalytics"]
+23:["$","$L26",null,{"data-source-location":"src/app/(root)/layout.tsx:45:13","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":45,\"columnNumber\":13,\"endLine\":45,\"endColumn\":52,\"elementType\":\"DemoProvider\",\"tagName\":\"demoprovider\",\"attributes\":[],\"hasChildren\":true,\"parentElement\":\"Providers\"}","data-element-type":"DemoProvider","data-line-number":"45","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"45","data-real-column":"13","data-injected-source":"enter-next","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
+24:["$","$L27",null,{"data-source-location":"src/app/(root)/layout.tsx:48:9","data-source-stack":"{\"fileName\":\"src/app/(root)/layout.tsx\",\"lineNumber\":48,\"columnNumber\":9,\"endLine\":48,\"endColumn\":27,\"elementType\":\"EnterAnalytics\",\"tagName\":\"enteranalytics\",\"attributes\":[],\"hasChildren\":false,\"parentElement\":\"body\"}","data-element-type":"EnterAnalytics","data-line-number":"48","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"48","data-real-column":"9","data-injected-source":"enter-next"}]
+25:null
+28:T1e56,(function () {
+  if (window.__enterPreviewInstrumentation__) return;
+  window.__enterPreviewInstrumentation__ = true;
+  window.__earlyErrors__ = [];
+  window.__earlyConsoleLogs__ = [];
+
+  var limitWorkerErrors = function () {
+    var workerErrors = window.__earlyErrors__.filter(function (e) { return e.type === 'worker'; });
+    if (workerErrors.length > 100) {
+      window.__earlyErrors__.splice(window.__earlyErrors__.indexOf(workerErrors[0]), 1);
+    }
+  };
+  var earlyWorkerErrorHandler = function (event) {
+    var detail = event.detail;
+    if (!detail || typeof detail.url !== 'string' || typeof detail.message !== 'string') return;
+    window.__earlyErrors__.push(Object.assign({}, detail, { type: 'worker' }));
+    limitWorkerErrors();
+  };
+  window.addEventListener('enter:worker-error', earlyWorkerErrorHandler);
+  if (window.Worker && !window.__enterWorkerErrorsInstalled__) {
+    window.Worker = new Proxy(window.Worker, {
+      construct: function (target, args, newTarget) {
+        var worker = Reflect.construct(target, args, newTarget);
+        var url = typeof args[0] === 'string' ? args[0]
+          : args[0] instanceof URL ? URL.prototype.toString.call(args[0]) : '[unknown worker URL]';
+        worker.addEventListener('error', function (event) {
+          window.dispatchEvent(new CustomEvent('enter:worker-error', { detail: {
+            url: url, message: event.message || '', timestamp: Date.now(),
+            stack: (event.error && event.error.stack) || (event.filename
+              ? 'at ' + event.filename + ':' + event.lineno + ':' + event.colno : undefined)
+          } }));
+        });
+        return worker;
+      }
+    });
+    window.__enterWorkerErrorsInstalled__ = true;
+  }
+
+  var earlyErrorHandler = function (event) {
+    var target = event.target;
+    if (target && ['SCRIPT', 'LINK', 'IMG'].indexOf(target.tagName) !== -1) {
+      var isStylesheet = target.tagName === 'LINK' &&
+        String(target.rel || '').toLowerCase().split(/\s+/).indexOf('stylesheet') !== -1;
+      window.__earlyErrors__.push({
+        type: 'resource',
+        resourceType: target.tagName === 'SCRIPT' ? 'script' : target.tagName === 'IMG' ? 'image' : isStylesheet ? 'stylesheet' : 'link',
+        url: target.currentSrc || target.src || target.href || '',
+        timestamp: Date.now()
+      });
+      return;
+    }
+    if (target !== window && !event.message && !event.error) return;
+    window.__earlyErrors__.push({
+      type: 'error', message: event.message, filename: event.filename, lineno: event.lineno, colno: event.colno,
+      error: event.error ? { name: event.error.name, message: event.error.message, stack: event.error.stack } : null,
+      timestamp: Date.now()
+    });
+  };
+  window.addEventListener('error', earlyErrorHandler, true);
+
+  var earlyRejectionHandler = function (event) {
+    var reason = event.reason;
+    window.__earlyErrors__.push({
+      type: 'unhandledrejection',
+      reason: reason instanceof Error ? { name: reason.name, message: reason.message, stack: reason.stack } : String(reason),
+      timestamp: Date.now()
+    });
+  };
+  window.addEventListener('unhandledrejection', earlyRejectionHandler, true);
+
+  var originalConsoleError = console.error;
+  var originalConsoleWarn = console.warn;
+  var serialize = function (arg) {
+    if (arg instanceof Error) return { name: arg.name, message: arg.message, stack: arg.stack };
+    try { return String(arg); } catch (e) { return '[Unstringifiable]'; }
+  };
+  console.error = function () {
+    var args = Array.prototype.slice.call(arguments);
+    originalConsoleError.apply(console, args);
+    window.__earlyConsoleLogs__.push({ type: 'error', args: args.map(serialize), timestamp: Date.now() });
+  };
+  console.warn = function () {
+    var args = Array.prototype.slice.call(arguments);
+    originalConsoleWarn.apply(console, args);
+    window.__earlyConsoleLogs__.push({ type: 'warn', args: args.map(serialize), timestamp: Date.now() });
+  };
+
+  window.__cleanupEarlyErrorHandlers__ = function () {
+    window.removeEventListener('enter:worker-error', earlyWorkerErrorHandler);
+    window.removeEventListener('error', earlyErrorHandler, true);
+    window.removeEventListener('unhandledrejection', earlyRejectionHandler, true);
+    console.error = originalConsoleError;
+    console.warn = originalConsoleWarn;
+    delete window.__cleanupEarlyErrorHandlers__;
+  };
+
+  var editorOrigins = ["https://enter.converge.ai","https://beta.enter.converge.ai","https://enter.pro","https://www.enter.pro","https://beta.enter.pro","https://converge-app.dev.knoffice.tech","https://codia-web.preview.dev.knoffice.tech"];
+  var allowedEditorOrigin = function (origin) {
+    var url;
+    try { url = new URL(String(origin)); } catch (error) { return false; }
+    var host = url.hostname.toLowerCase();
+    if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') {
+      return url.protocol === 'http:' || url.protocol === 'https:';
+    }
+    return url.protocol === 'https:' && editorOrigins.indexOf(url.origin) !== -1;
+  };
+
+  window.addEventListener('message', function (event) {
+    if (!event.data || event.data.type !== 'inject-script') return;
+    // 预览页会被任意站点嵌入，只有编辑器父窗口能注入脚本。
+    if (!window.parent || event.source !== window.parent) return;
+    if (!allowedEditorOrigin(event.origin)) return;
+    try {
+      var script = document.createElement('script');
+      script.textContent = event.data.script;
+      document.head.appendChild(script);
+    } catch (error) {
+      console.error('Failed to execute injector script:', error);
+    }
+  });
+
+  var notifyPreviewUpdate = function (trigger) {
+    var detail = { trigger: trigger };
+    window.__enterPreviewUpdate__ = detail;
+    window.dispatchEvent(new CustomEvent('enter:preview-update', { detail: detail }));
+  };
+  window.__enterNotifyPreviewUpdate__ = notifyPreviewUpdate;
+
+  var isHmrSocket = function (url) {
+    try {
+      var path = new URL(String(url), window.location.href).pathname;
+      return /\/_next\/(webpack-)?hmr$/.test(path);
+    } catch (e) { return false; }
+  };
+  var hmrSignal = function (message) {
+    var kind = message && (message.type || message.action);
+    if (kind === 'building' || kind === 'reloadPage' || kind === 'serverComponentChanges') return 'build-start';
+    if (kind === 'serverError') return 'build-error';
+    if (kind === 'built' || kind === 'sync') {
+      return message.errors && message.errors.length ? 'build-error' : 'build-end';
+    }
+    return null;
+  };
+  if (window.WebSocket && !window.__enterHmrObserverInstalled__) {
+    var NativeWebSocket = window.WebSocket;
+    var seenSync = false;
+    var lastSignal = null;
+    var lastSignalAt = 0;
+    window.WebSocket = new Proxy(NativeWebSocket, {
+      construct: function (target, args, newTarget) {
+        var socket = Reflect.construct(target, args, newTarget);
+        if (isHmrSocket(args[0])) {
+          socket.addEventListener('message', function (event) {
+            if (typeof event.data !== 'string') return;
+            var message;
+            try { message = JSON.parse(event.data); } catch (e) { return; }
+            var signal = hmrSignal(message);
+            if (!signal) return;
+            var kind = message.type || message.action;
+            if (kind === 'sync' && !seenSync) {
+              seenSync = true;
+              if (signal === 'build-end') return;
+            }
+            var now = Date.now();
+            if (signal === lastSignal && now - lastSignalAt < 100) return;
+            lastSignal = signal;
+            lastSignalAt = now;
+            notifyPreviewUpdate(signal);
+          });
+        }
+        return socket;
+      }
+    });
+    window.__enterHmrObserverInstalled__ = true;
+  }
+})();20:[["$","script",null,{"id":"enter-preview-instrumentation","dangerouslySetInnerHTML":{"__html":"$28"}}],"$L29"]
+2a:T588,window.__routers__=[{"name":"home","path":"/"},{"name":"jobs","path":"/jobs/"},{"name":"job-detail (job-1)","path":"/jobs/job-1/"},{"name":"job-detail (job-2)","path":"/jobs/job-2/"},{"name":"job-detail (job-3)","path":"/jobs/job-3/"},{"name":"job-detail (job-4)","path":"/jobs/job-4/"},{"name":"job-detail (job-5)","path":"/jobs/job-5/"},{"name":"job-detail (job-6)","path":"/jobs/job-6/"},{"name":"job-detail (job-7)","path":"/jobs/job-7/"},{"name":"job-detail (job-8)","path":"/jobs/job-8/"},{"name":"invites","path":"/invites/"},{"name":"shifts","path":"/shifts/"},{"name":"shift-detail (shift-1)","path":"/shifts/shift-1/"},{"name":"shift-detail (shift-2)","path":"/shifts/shift-2/"},{"name":"shift-detail (shift-3)","path":"/shifts/shift-3/"},{"name":"shift-detail (shift-4)","path":"/shifts/shift-4/"},{"name":"shift-detail (shift-5)","path":"/shifts/shift-5/"},{"name":"messages","path":"/messages/"},{"name":"me","path":"/me/"},{"name":"me-section (wallet)","path":"/me/wallet/"},{"name":"me-section (trust)","path":"/me/trust/"},{"name":"me-section (profile)","path":"/me/profile/"},{"name":"me-section (availability)","path":"/me/availability/"},{"name":"me-section (insurance)","path":"/me/insurance/"},{"name":"me-section (notifications)","path":"/me/notifications/"},{"name":"me-section (privacy)","path":"/me/privacy/"},{"name":"employer","path":"/employer/"},{"name":"disputes","path":"/disputes/"}];29:["$","script",null,{"id":"enter-preview-routes","dangerouslySetInnerHTML":{"__html":"$2a"}}]
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2b:I[9720,["$2","$3"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"職缺詳情 | 有班"}],["$","meta","1",{"name":"description","content":"查看職缺的日期時段、時薪與預估薪資、工作內容、交通方式、服裝攜帶物與保障狀態。"}],["$","meta","2",{"name":"application-name","content":"有班"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"name":"enter-route","content":"job-detail"}],["$","meta","5",{"name":"enter-indexing","content":"noindex"}],["$","meta","6",{"name":"enter-page-name","content":"職缺詳情"}],["$","meta","7",{"property":"og:title","content":"職缺詳情"}],["$","meta","8",{"property":"og:description","content":"查看職缺的日期時段、時薪與預估薪資、工作內容、交通方式、服裝攜帶物與保障狀態。"}],["$","meta","9",{"property":"og:site_name","content":"有班"}],["$","meta","10",{"property":"og:locale","content":"zh_TW"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"職缺詳情"}],["$","meta","14",{"name":"twitter:description","content":"查看職缺的日期時段、時薪與預估薪資、工作內容、交通方式、服裝攜帶物與保障狀態。"}],["$","link","15",{"rel":"icon","href":"/favicon.ico"}],["$","$L2b","16",{}]]

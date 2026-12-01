@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href="/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.3xdfs0-p_zi4c.woff2"
+      as="font"
+      crossorigin=""
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      href="/_next/static/media/ibm_plex_mono_latin_500_normal-s.p.11q3guvgd1r20.woff2"
+      as="font"
+      crossorigin=""
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      href="/_next/static/media/ibm_plex_sans_latin_400_normal-s.p.1xf5nwxyfigak.woff2"
+      as="font"
+      crossorigin=""
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      href="/_next/static/media/ibm_plex_sans_latin_500_normal-s.p.2i4a1iuj6lbvw.woff2"
+      as="font"
+      crossorigin=""
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      href="/_next/static/media/ibm_plex_sans_latin_600_normal-s.p.2ovda_azncp9b.woff2"
+      as="font"
+      crossorigin=""
+      type="font/woff2"
+    />
+    <link
+      rel="stylesheet"
+      href="/_next/static/chunks/277ceev7ie-hw.css"
+      data-precedence="next"
+    />
+    <link
+      rel="preload"
+      as="script"
+      fetchpriority="low"
+      href="/_next/static/chunks/2qev-b8-h9yrr.js"
+    />
+    <script src="/_next/static/chunks/0ho6eaznvywy4.js" async=""></script>
+    <script src="/_next/static/chunks/3yrlf9oelhpo1.js" async=""></script>
+    <script src="/_next/static/chunks/1zf789eey61tq.js" async=""></script>
+    <script
+      src="/_next/static/chunks/turbopack-2u1d16houkiyo.js"
+      async=""
+    ></script>
+    <script src="/_next/static/chunks/0terahuc71xx_.js" async=""></script>
+    <script src="/_next/static/chunks/39tr8-7yuq8y5.js" async=""></script>
+    <script src="/_next/static/chunks/0me_6gbxle45b.js" async=""></script>
+    <script src="/_next/static/chunks/394h086drae9m.js" async=""></script>
+    <script src="/_next/static/chunks/0w6uk9_0gds7c.js" async=""></script>
+    <script src="/_next/static/chunks/3gn2krk1bnznr.js" async=""></script>
+    <script src="/_next/static/chunks/1zaejljbpdvae.js" async=""></script>
+    <script src="/_next/static/chunks/1ngfl2z8x-kw1.js" async=""></script>
+    <title>今天有空，就有班 | 有班</title>
+    <meta
+      name="description"
+      content="打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"
+    />
+    <meta name="application-name" content="有班" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="enter-route" content="home" />
+    <meta name="enter-indexing" content="noindex" />
+    <meta name="enter-page-name" content="啟動" />
+    <meta property="og:title" content="今天有空，就有班" />
+    <meta
+      property="og:description"
+      content="打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"
+    />
+    <meta property="og:site_name" content="有班" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="今天有空，就有班" />
+    <meta
+      name="twitter:description"
+      content="打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="next-size-adjust" content="" />
+    <script id="enter-preview-instrumentation">
+      (function () {
+        if (window.__enterPreviewInstrumentation__) return;
+        window.__enterPreviewInstrumentation__ = true;
+        window.__earlyErrors__ = [];
+        window.__earlyConsoleLogs__ = [];
+
+        var limitWorkerErrors = function () {
+          var workerErrors = window.__earlyErrors__.filter(function (e) {
+            return e.type === "worker";
+          });
+          if (workerErrors.length > 100) {
+            window.__earlyErrors__.splice(
+              window.__earlyErrors__.indexOf(workerErrors[0]),
+              1,
+            );
+          }
+        };
+        var earlyWorkerErrorHandler = function (event) {
+          var detail = event.detail;
+          if (
+            !detail ||
+            typeof detail.url !== "string" ||
+            typeof detail.message !== "string"
+          )
+            return;
+          window.__earlyErrors__.push(
+            Object.assign({}, detail, { type: "worker" }),
+          );
+          limitWorkerErrors();
+        };
+        window.addEventListener("enter:worker-error", earlyWorkerErrorHandler);
+        if (window.Worker && !window.__enterWorkerErrorsInstalled__) {
+          window.Worker = new Proxy(window.Worker, {
+            construct: function (target, args, newTarget) {
+              var worker = Reflect.construct(target, args, newTarget);
+              var url =
+                typeof args[0] === "string"
+                  ? args[0]
+                  : args[0] instanceof URL
+                    ? URL.prototype.toString.call(args[0])
+                    : "[unknown worker URL]";
+              worker.addEventListener("error", function (event) {
+                window.dispatchEvent(
+                  new CustomEvent("enter:worker-error", {
+                    detail: {
+                      url: url,
+                      message: event.message || "",
+                      timestamp: Date.now(),
+                      stack:
+                        (event.error && event.error.stack) ||
+                        (event.filename
+                          ? "at " +
+                            event.filename +
+                            ":" +
+                            event.lineno +
+                            ":" +
+                            event.colno
+                          : undefined),
+                    },
+                  }),
+                );
+              });
+              return worker;
+            },
+          });
+          window.__enterWorkerErrorsInstalled__ = true;
+        }
+
+        var earlyErrorHandler = function (event) {
+          var target = event.target;
+          if (
+            target &&
+            ["SCRIPT", "LINK", "IMG"].indexOf(target.tagName) !== -1
+          ) {
+            var isStylesheet =
+              target.tagName === "LINK" &&
+              String(target.rel || "")
+                .toLowerCase()
+                .split(/\s+/)
+                .indexOf("stylesheet") !== -1;
+            window.__earlyErrors__.push({
+              type: "resource",
+              resourceType:
+                target.tagName === "SCRIPT"
+                  ? "script"
+                  : target.tagName === "IMG"
+                    ? "image"
+                    : isStylesheet
+                      ? "stylesheet"
+                      : "link",
+              url: target.currentSrc || target.src || target.href || "",
+              timestamp: Date.now(),
+            });
+            return;
+          }
+          if (target !== window && !event.message && !event.error) return;
+          window.__earlyErrors__.push({
+            type: "error",
+            message: event.message,
+            filename: event.filename,
+            lineno: event.lineno,
+            colno: event.colno,
+            error: event.error
+              ? {
+                  name: event.error.name,
+                  message: event.error.message,
+                  stack: event.error.stack,
+                }
+              : null,
+            timestamp: Date.now(),
+          });
+        };
+        window.addEventListener("error", earlyErrorHandler, true);
+
+        var earlyRejectionHandler = function (event) {
+          var reason = event.reason;
+          window.__earlyErrors__.push({
+            type: "unhandledrejection",
+            reason:
+              reason instanceof Error
+                ? {
+                    name: reason.name,
+                    message: reason.message,
+                    stack: reason.stack,
+                  }
+                : String(reason),
+            timestamp: Date.now(),
+          });
+        };
+        window.addEventListener(
+          "unhandledrejection",
+          earlyRejectionHandler,
+          true,
+        );
+
+        var originalConsoleError = console.error;
+        var originalConsoleWarn = console.warn;
+        var serialize = function (arg) {
+          if (arg instanceof Error)
+            return { name: arg.name, message: arg.message, stack: arg.stack };
+          try {
+            return String(arg);
+          } catch (e) {
+            return "[Unstringifiable]";
+          }
+        };
+        console.error = function () {
+          var args = Array.prototype.slice.call(arguments);
+          originalConsoleError.apply(console, args);
+          window.__earlyConsoleLogs__.push({
+            type: "error",
+            args: args.map(serialize),
+            timestamp: Date.now(),
+          });
+        };
+        console.warn = function () {
+          var args = Array.prototype.slice.call(arguments);
+          originalConsoleWarn.apply(console, args);
+          window.__earlyConsoleLogs__.push({
+            type: "warn",
+            args: args.map(serialize),
+            timestamp: Date.now(),
+          });
+        };
+
+        window.__cleanupEarlyErrorHandlers__ = function () {
+          window.removeEventListener(
+            "enter:worker-error",
+            earlyWorkerErrorHandler,
+          );
+          window.removeEventListener("error", earlyErrorHandler, true);
+          window.removeEventListener(
+            "unhandledrejection",
+            earlyRejectionHandler,
+            true,
+          );
+          console.error = originalConsoleError;
+          console.warn = originalConsoleWarn;
+          delete window.__cleanupEarlyErrorHandlers__;
+        };
+
+        var editorOrigins = [
+          "https://enter.converge.ai",
+          "https://beta.enter.converge.ai",
+          "https://enter.pro",
+          "https://www.enter.pro",
+          "https://beta.enter.pro",
+          "https://converge-app.dev.knoffice.tech",
+          "https://codia-web.preview.dev.knoffice.tech",
+        ];
+        var allowedEditorOrigin = function (origin) {
+          var url;
+          try {
+            url = new URL(String(origin));
+          } catch (error) {
+            return false;
+          }
+          var host = url.hostname.toLowerCase();
+          if (
+            host === "localhost" ||
+            host === "127.0.0.1" ||
+            host === "[::1]"
+          ) {
+            return url.protocol === "http:" || url.protocol === "https:";
+          }
+          return (
+            url.protocol === "https:" &&
+            editorOrigins.indexOf(url.origin) !== -1
+          );
+        };
+
+        window.addEventListener("message", function (event) {
+          if (!event.data || event.data.type !== "inject-script") return;
+          // 预览页会被任意站点嵌入，只有编辑器父窗口能注入脚本。
+          if (!window.parent || event.source !== window.parent) return;
+          if (!allowedEditorOrigin(event.origin)) return;
+          try {
+            var script = document.createElement("script");
+            script.textContent = event.data.script;
+            document.head.appendChild(script);
+          } catch (error) {
+            console.error("Failed to execute injector script:", error);
+          }
+        });
+
+        var notifyPreviewUpdate = function (trigger) {
+          var detail = { trigger: trigger };
+          window.__enterPreviewUpdate__ = detail;
+          window.dispatchEvent(
+            new CustomEvent("enter:preview-update", { detail: detail }),
+          );
+        };
+        window.__enterNotifyPreviewUpdate__ = notifyPreviewUpdate;
+
+        var isHmrSocket = function (url) {
+          try {
+            var path = new URL(String(url), window.location.href).pathname;
+            return /\/_next\/(webpack-)?hmr$/.test(path);
+          } catch (e) {
+            return false;
+          }
+        };
+        var hmrSignal = function (message) {
+          var kind = message && (message.type || message.action);
+          if (
+            kind === "building" ||
+            kind === "reloadPage" ||
+            kind === "serverComponentChanges"
+          )
+            return "build-start";
+          if (kind === "serverError") return "build-error";
+          if (kind === "built" || kind === "sync") {
+            return message.errors && message.errors.length
+              ? "build-error"
+              : "build-end";
+          }
+          return null;
+        };
+        if (window.WebSocket && !window.__enterHmrObserverInstalled__) {
+          var NativeWebSocket = window.WebSocket;
+          var seenSync = false;
+          var lastSignal = null;
+          var lastSignalAt = 0;
+          window.WebSocket = new Proxy(NativeWebSocket, {
+            construct: function (target, args, newTarget) {
+              var socket = Reflect.construct(target, args, newTarget);
+              if (isHmrSocket(args[0])) {
+                socket.addEventListener("message", function (event) {
+                  if (typeof event.data !== "string") return;
+                  var message;
+                  try {
+                    message = JSON.parse(event.data);
+                  } catch (e) {
+                    return;
+                  }
+                  var signal = hmrSignal(message);
+                  if (!signal) return;
+                  var kind = message.type || message.action;
+                  if (kind === "sync" && !seenSync) {
+                    seenSync = true;
+                    if (signal === "build-end") return;
+                  }
+                  var now = Date.now();
+                  if (signal === lastSignal && now - lastSignalAt < 100) return;
+                  lastSignal = signal;
+                  lastSignalAt = now;
+                  notifyPreviewUpdate(signal);
+                });
+              }
+              return socket;
+            },
+          });
+          window.__enterHmrObserverInstalled__ = true;
+        }
+      })();
+    </script>
+    <script id="enter-preview-routes">
+      window.__routers__ = [
+        { name: "home", path: "/" },
+        { name: "jobs", path: "/jobs/" },
+        { name: "job-detail (job-1)", path: "/jobs/job-1/" },
+        { name: "job-detail (job-2)", path: "/jobs/job-2/" },
+        { name: "job-detail (job-3)", path: "/jobs/job-3/" },
+        { name: "job-detail (job-4)", path: "/jobs/job-4/" },
+        { name: "job-detail (job-5)", path: "/jobs/job-5/" },
+        { name: "job-detail (job-6)", path: "/jobs/job-6/" },
+        { name: "job-detail (job-7)", path: "/jobs/job-7/" },
+        { name: "job-detail (job-8)", path: "/jobs/job-8/" },
+        { name: "invites", path: "/invites/" },
+        { name: "shifts", path: "/shifts/" },
+        { name: "shift-detail (shift-1)", path: "/shifts/shift-1/" },
+        { name: "shift-detail (shift-2)", path: "/shifts/shift-2/" },
+        { name: "shift-detail (shift-3)", path: "/shifts/shift-3/" },
+        { name: "shift-detail (shift-4)", path: "/shifts/shift-4/" },
+        { name: "shift-detail (shift-5)", path: "/shifts/shift-5/" },
+        { name: "messages", path: "/messages/" },
+        { name: "me", path: "/me/" },
+        { name: "me-section (wallet)", path: "/me/wallet/" },
+        { name: "me-section (trust)", path: "/me/trust/" },
+        { name: "me-section (profile)", path: "/me/profile/" },
+        { name: "me-section (availability)", path: "/me/availability/" },
+        { name: "me-section (insurance)", path: "/me/insurance/" },
+        { name: "me-section (notifications)", path: "/me/notifications/" },
+        { name: "me-section (privacy)", path: "/me/privacy/" },
+        { name: "employer", path: "/employer/" },
+        { name: "disputes", path: "/disputes/" },
+      ];
+    </script>
+    <script src="/_next/static/chunks/0cz1d0mv5g_q7.js" nomodule=""></script>
+    
+  </head>
+  <body
+    data-source-location="src/app/(root)/layout.tsx:36:7"
+    data-source-stack='{"fileName":"src/app/(root)/layout.tsx","lineNumber":36,"columnNumber":7,"endLine":50,"endColumn":14,"elementType":"body","tagName":"body","attributes":[{"name":"className","hasValue":true,"line":36,"column":12}],"hasChildren":true,"parentElement":"html"}'
+    data-element-type="body"
+    data-line-number="36"
+    data-real-file="src/app/(root)/layout.tsx"
+    data-real-line="36"
+    data-real-column="7"
+    data-injected-source="enter-next"
+    class="NYpNHa_variable x78UNa_variable min-h-screen bg-background font-sans text-foreground antialiased"
+  >
+    <div hidden=""><!--$--><!--/$--></div>
+    <a
+      data-source-location="src/app/(root)/layout.tsx:37:9"
+      data-source-stack='{"fileName":"src/app/(root)/layout.tsx","lineNumber":37,"columnNumber":9,"endLine":42,"endColumn":13,"elementType":"a","tagName":"a","attributes":[{"name":"href","hasValue":true,"line":38,"column":10},{"name":"className","hasValue":true,"line":39,"column":10}],"hasChildren":true,"parentElement":"body"}'
+      data-element-type="a"
+      data-line-number="37"
+      data-real-file="src/app/(root)/layout.tsx"
+      data-real-line="37"
+      data-real-column="9"
+      data-injected-source="enter-next"
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper focus:outline-none focus:ring-2 focus:ring-ring"
+      >跳到主要內容</a
+    >
+    <div
+      data-source-location="src/components/app/app-shell.tsx:214:5"
+      data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":214,"columnNumber":5,"endLine":221,"endColumn":11,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":214,"column":9}],"hasChildren":true,"parentElement":null}'
+      data-element-type="div"
+      data-line-number="214"
+      data-real-file="src/components/app/app-shell.tsx"
+      data-real-line="214"
+      data-real-column="5"
+      data-injected-source="enter-next"
+      class="paper-grid flex min-h-[100dvh] w-full items-center justify-center bg-[#E8E2D4] md:px-8 md:py-6"
+    >
+      <div
+        data-source-location="src/components/app/app-shell.tsx:215:7"
+        data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":215,"columnNumber":7,"endLine":220,"endColumn":13,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":215,"column":11}],"hasChildren":true,"parentElement":"div"}'
+        data-element-type="div"
+        data-line-number="215"
+        data-real-file="src/components/app/app-shell.tsx"
+        data-real-line="215"
+        data-real-column="7"
+        data-injected-source="enter-next"
+        class="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background md:h-[848px] md:w-[402px] md:rounded-[46px] md:border-[9px] md:border-ink md:shadow-[0_40px_90px_-24px_rgba(20,20,15,0.5)]"
+      >
+        <div
+          data-source-location="src/components/app/app-shell.tsx:33:5"
+          data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":33,"columnNumber":5,"endLine":40,"endColumn":11,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":33,"column":9}],"hasChildren":true,"parentElement":null}'
+          data-element-type="div"
+          data-line-number="33"
+          data-real-file="src/components/app/app-shell.tsx"
+          data-real-line="33"
+          data-real-column="5"
+          data-injected-source="enter-next"
+          class="flex h-9 shrink-0 items-center justify-between px-6 pt-1 text-ink"
+        >
+          <span
+            data-source-location="src/components/app/app-shell.tsx:34:7"
+            data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":34,"columnNumber":7,"endLine":34,"endColumn":86,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":34,"column":12}],"hasChildren":true,"parentElement":"div"}'
+            data-element-type="span"
+            data-line-number="34"
+            data-real-file="src/components/app/app-shell.tsx"
+            data-real-line="34"
+            data-real-column="7"
+            data-injected-source="enter-next"
+            class="font-mono text-[11px] font-medium tracking-tight"
+            >13:24</span
+          >
+          <div
+            data-source-location="src/components/app/app-shell.tsx:35:7"
+            data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":35,"columnNumber":7,"endLine":39,"endColumn":13,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":35,"column":11}],"hasChildren":true,"parentElement":"div"}'
+            data-element-type="div"
+            data-line-number="35"
+            data-real-file="src/components/app/app-shell.tsx"
+            data-real-line="35"
+            data-real-column="7"
+            data-injected-source="enter-next"
+            class="flex items-center gap-1.5 text-ink/80"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              fill="currentColor"
+              data-source-location="src/components/app/app-shell.tsx:36:9"
+              data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":36,"columnNumber":9,"endLine":36,"endColumn":40,"elementType":"RiSignalTowerLine","tagName":"risignaltowerline","attributes":[{"name":"size","hasValue":true,"line":36,"column":27}],"hasChildren":false,"parentElement":"div"}'
+              data-element-type="RiSignalTowerLine"
+              data-line-number="36"
+              data-real-file="src/components/app/app-shell.tsx"
+              data-real-line="36"
+              data-real-column="9"
+              data-injected-source="enter-next"
+              class="remixicon"
+            >
+              <path
+                d="M6.11629 20.0868L7.1308 18.348C5.2271 16.8856 4 14.5861 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 14.5861 18.7729 16.8856 16.8692 18.348L17.8837 20.0868C20.3786 18.2684 22 15.3236 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 15.3236 3.62137 18.2684 6.11629 20.0868ZM8.14965 16.6018C6.83562 15.5012 6 13.8482 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 13.8482 17.1644 15.5012 15.8503 16.6018L14.8203 14.8365C15.549 14.112 16 13.1087 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 13.1087 8.45105 14.112 9.17965 14.8365L8.14965 16.6018ZM11 13H13V22H11V13Z"
+              ></path></svg
+            ><svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              fill="currentColor"
+              data-source-location="src/components/app/app-shell.tsx:37:9"
+              data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":37,"columnNumber":9,"endLine":37,"endColumn":33,"elementType":"RiWifiLine","tagName":"riwifiline","attributes":[{"name":"size","hasValue":true,"line":37,"column":20}],"hasChildren":false,"parentElement":"div"}'
+              data-element-type="RiWifiLine"
+              data-line-number="37"
+              data-real-file="src/components/app/app-shell.tsx"
+              data-real-line="37"
+              data-real-column="9"
+              data-injected-source="enter-next"
+              class="remixicon"
+            >
+              <path
+                d="M0.689453 6.99659C3.78027 4.49704 7.71526 3 11.9999 3C16.2845 3 20.2195 4.49704 23.3104 6.99659L22.0536 8.55252C19.3062 6.3307 15.8085 5 11.9999 5C8.19133 5 4.69356 6.3307 1.94617 8.55252L0.689453 6.99659ZM3.83124 10.8864C6.0635 9.08119 8.90544 8 11.9999 8C15.0944 8 17.9363 9.08119 20.1686 10.8864L18.9118 12.4424C17.023 10.9149 14.6183 10 11.9999 10C9.38151 10 6.97679 10.9149 5.08796 12.4424L3.83124 10.8864ZM6.97304 14.7763C8.34673 13.6653 10.0956 13 11.9999 13C13.9042 13 15.6531 13.6653 17.0268 14.7763L15.7701 16.3322C14.7398 15.499 13.4281 15 11.9999 15C10.5717 15 9.26002 15.499 8.22975 16.3322L6.97304 14.7763ZM10.1148 18.6661C10.63 18.2495 11.2858 18 11.9999 18C12.714 18 13.3698 18.2495 13.885 18.6661L11.9999 21L10.1148 18.6661Z"
+              ></path></svg
+            ><svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              data-source-location="src/components/app/app-shell.tsx:38:9"
+              data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":38,"columnNumber":9,"endLine":38,"endColumn":42,"elementType":"RiBatteryChargeLine","tagName":"ribatterychargeline","attributes":[{"name":"size","hasValue":true,"line":38,"column":29}],"hasChildren":false,"parentElement":"div"}'
+              data-element-type="RiBatteryChargeLine"
+              data-line-number="38"
+              data-real-file="src/components/app/app-shell.tsx"
+              data-real-line="38"
+              data-real-column="9"
+              data-injected-source="enter-next"
+              class="remixicon"
+            >
+              <path
+                d="M8 19H3C2.44772 19 2 18.5523 2 18V6C2 5.44772 2.44772 5 3 5H9.625L8.45833 7H4V17H8V19ZM12.375 19L13.5417 17H18V7H14V5H19C19.5523 5 20 5.44772 20 6V18C20 18.5523 19.5523 19 19 19H12.375ZM21 9H23V15H21V9ZM12 11H15L10 19V13H7L12 5V11Z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <main
+          data-source-location="src/components/app/app-shell.tsx:217:9"
+          data-source-stack='{"fileName":"src/components/app/app-shell.tsx","lineNumber":217,"columnNumber":9,"endLine":219,"endColumn":16,"elementType":"main","tagName":"main","attributes":[{"name":"id","hasValue":true,"line":217,"column":14},{"name":"className","hasValue":true,"line":217,"column":24}],"hasChildren":true,"parentElement":"div"}'
+          data-element-type="main"
+          data-line-number="217"
+          data-real-file="src/components/app/app-shell.tsx"
+          data-real-line="217"
+          data-real-column="9"
+          data-injected-source="enter-next"
+          id="main"
+          class="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-6 no-scrollbar"
+        >
+          <div
+            data-source-location="src/components/app/screens/entry-flow.tsx:109:9"
+            data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":109,"columnNumber":9,"endLine":161,"endColumn":15,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":109,"column":13}],"hasChildren":true,"parentElement":"BareShell"}'
+            data-element-type="div"
+            data-line-number="109"
+            data-real-file="src/components/app/screens/entry-flow.tsx"
+            data-real-line="109"
+            data-real-column="9"
+            data-injected-source="enter-next"
+            class="flex flex-1 flex-col"
+          >
+            <div
+              data-source-location="src/components/app/screens/entry-flow.tsx:110:11"
+              data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":110,"columnNumber":11,"endLine":113,"endColumn":17,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":110,"column":15}],"hasChildren":true,"parentElement":"div"}'
+              data-element-type="div"
+              data-line-number="110"
+              data-real-file="src/components/app/screens/entry-flow.tsx"
+              data-real-line="110"
+              data-real-column="11"
+              data-injected-source="enter-next"
+              class="flex items-center justify-between pt-2"
+            >
+              <p
+                data-source-location="src/components/app/ui.tsx:31:5"
+                data-source-stack='{"fileName":"src/components/app/ui.tsx","lineNumber":31,"columnNumber":5,"endLine":33,"endColumn":9,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":31,"column":7}],"hasChildren":true,"parentElement":null}'
+                data-element-type="p"
+                data-line-number="31"
+                data-real-file="src/components/app/ui.tsx"
+                data-real-line="31"
+                data-real-column="5"
+                data-injected-source="enter-next"
+                class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
+              >
+                YOUBAN · 打工找班
+              </p>
+              <span
+                data-source-location="src/components/app/ui.tsx:128:5"
+                data-source-stack='{"fileName":"src/components/app/ui.tsx","lineNumber":128,"columnNumber":5,"endLine":130,"endColumn":12,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":128,"column":10}],"hasChildren":true,"parentElement":null}'
+                data-element-type="span"
+                data-line-number="128"
+                data-real-file="src/components/app/ui.tsx"
+                data-real-line="128"
+                data-real-column="5"
+                data-injected-source="enter-next"
+                class="inline-flex items-center gap-1 rounded-full border border-dashed border-ink/30 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/65"
+                >示範原型</span
+              >
+            </div>
+            <div
+              data-source-location="src/components/app/screens/entry-flow.tsx:114:11"
+              data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":114,"columnNumber":11,"endLine":145,"endColumn":17,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":114,"column":15}],"hasChildren":true,"parentElement":"div"}'
+              data-element-type="div"
+              data-line-number="114"
+              data-real-file="src/components/app/screens/entry-flow.tsx"
+              data-real-line="114"
+              data-real-column="11"
+              data-injected-source="enter-next"
+              class="flex flex-1 flex-col justify-center py-8"
+            >
+              <div
+                data-source-location="src/components/app/screens/entry-flow.tsx:115:13"
+                data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":115,"columnNumber":13,"endLine":115,"endColumn":132,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":115,"column":17}],"hasChildren":true,"parentElement":"div"}'
+                data-element-type="div"
+                data-line-number="115"
+                data-real-file="src/components/app/screens/entry-flow.tsx"
+                data-real-line="115"
+                data-real-column="13"
+                data-injected-source="enter-next"
+                class="flex size-16 items-center justify-center rounded-[22px] bg-ink text-[26px] font-bold text-lime"
+              >
+                班
+              </div>
+              <h1
+                data-source-location="src/components/app/screens/entry-flow.tsx:116:13"
+                data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":116,"columnNumber":13,"endLine":120,"endColumn":18,"elementType":"h1","tagName":"h1","attributes":[{"name":"className","hasValue":true,"line":116,"column":16}],"hasChildren":true,"parentElement":"div"}'
+                data-element-type="h1"
+                data-line-number="116"
+                data-real-file="src/components/app/screens/entry-flow.tsx"
+                data-real-line="116"
+                data-real-column="13"
+                data-injected-source="enter-next"
+                class="mt-6 text-[40px] font-bold leading-[1.05] tracking-tight"
+              >
+                今天有空，<br
+                  data-source-location="src/components/app/screens/entry-flow.tsx:118:15"
+                  data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":118,"columnNumber":15,"endLine":118,"endColumn":21,"elementType":"br","tagName":"br","attributes":[],"hasChildren":false,"parentElement":"h1"}'
+                  data-element-type="br"
+                  data-line-number="118"
+                  data-real-file="src/components/app/screens/entry-flow.tsx"
+                  data-real-line="118"
+                  data-real-column="15"
+                  data-injected-source="enter-next"
+                />就有班。
+              </h1>
+              <p
+                data-source-location="src/components/app/screens/entry-flow.tsx:121:13"
+                data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":121,"columnNumber":13,"endLine":123,"endColumn":17,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":121,"column":15}],"hasChildren":true,"parentElement":"div"}'
+                data-element-type="p"
+                data-line-number="121"
+                data-real-file="src/components/app/screens/entry-flow.tsx"
+                data-real-line="121"
+                data-real-column="13"
+                data-injected-source="enter-next"
+                class="mt-4 max-w-[270px] text-[13.5px] leading-relaxed text-ink/60"
+              >
+                時薪與地點先看清楚，上工前有提醒、到場有紀錄、薪資進度一路看得到。
+              </p>
+              <div
+                data-source-location="src/components/app/screens/entry-flow.tsx:125:13"
+                data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":125,"columnNumber":13,"endLine":144,"endColumn":19,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":125,"column":17}],"hasChildren":true,"parentElement":"div"}'
+                data-element-type="div"
+                data-line-number="125"
+                data-real-file="src/components/app/screens/entry-flow.tsx"
+                data-real-line="125"
+                data-real-column="13"
+                data-injected-source="enter-next"
+                class="mt-7 space-y-2.5"
+              >
+                <div
+                  data-source-location="src/components/app/screens/entry-flow.tsx:126:15"
+                  data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":126,"columnNumber":15,"endLine":134,"endColumn":21,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":126,"column":19}],"hasChildren":true,"parentElement":"div"}'
+                  data-element-type="div"
+                  data-line-number="126"
+                  data-real-file="src/components/app/screens/entry-flow.tsx"
+                  data-real-line="126"
+                  data-real-column="15"
+                  data-injected-source="enter-next"
+                  class="flex items-center gap-3 rounded-2xl bg-card px-3.5 py-3 ink-line"
+                >
+                  <span
+                    data-source-location="src/components/app/screens/entry-flow.tsx:127:17"
+                    data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":127,"columnNumber":17,"endLine":129,"endColumn":24,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":127,"column":22}],"hasChildren":true,"parentElement":"div"}'
+                    data-element-type="span"
+                    data-line-number="127"
+                    data-real-file="src/components/app/screens/entry-flow.tsx"
+                    data-real-line="127"
+                    data-real-column="17"
+                    data-injected-source="enter-next"
+                    class="flex size-9 items-center justify-center rounded-full bg-lime"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      data-source-location="src/components/app/screens/entry-flow.tsx:128:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":128,"columnNumber":19,"endLine":128,"endColumn":56,"elementType":"RiMoneyDollarCircleLine","tagName":"rimoneydollarcircleline","attributes":[{"name":"size","hasValue":true,"line":128,"column":43}],"hasChildren":false,"parentElement":"span"}'
+                      data-element-type="RiMoneyDollarCircleLine"
+                      data-line-number="128"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="128"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="remixicon"
+                    >
+                      <path
+                        d="M12.0049 22.0027C6.48204 22.0027 2.00488 17.5256 2.00488 12.0027C2.00488 6.4799 6.48204 2.00275 12.0049 2.00275C17.5277 2.00275 22.0049 6.4799 22.0049 12.0027C22.0049 17.5256 17.5277 22.0027 12.0049 22.0027ZM12.0049 20.0027C16.4232 20.0027 20.0049 16.421 20.0049 12.0027C20.0049 7.58447 16.4232 4.00275 12.0049 4.00275C7.5866 4.00275 4.00488 7.58447 4.00488 12.0027C4.00488 16.421 7.5866 20.0027 12.0049 20.0027ZM8.50488 14.0027H14.0049C14.281 14.0027 14.5049 13.7789 14.5049 13.5027C14.5049 13.2266 14.281 13.0027 14.0049 13.0027H10.0049C8.62417 13.0027 7.50488 11.8835 7.50488 10.5027C7.50488 9.12203 8.62417 8.00275 10.0049 8.00275H11.0049V6.00275H13.0049V8.00275H15.5049V10.0027H10.0049C9.72874 10.0027 9.50488 10.2266 9.50488 10.5027C9.50488 10.7789 9.72874 11.0027 10.0049 11.0027H14.0049C15.3856 11.0027 16.5049 12.122 16.5049 13.5027C16.5049 14.8835 15.3856 16.0027 14.0049 16.0027H13.0049V18.0027H11.0049V16.0027H8.50488V14.0027Z"
+                      ></path></svg
+                  ></span>
+                  <div
+                    data-source-location="src/components/app/screens/entry-flow.tsx:130:17"
+                    data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":130,"columnNumber":17,"endLine":133,"endColumn":23,"elementType":"div","tagName":"div","attributes":[],"hasChildren":true,"parentElement":"div"}'
+                    data-element-type="div"
+                    data-line-number="130"
+                    data-real-file="src/components/app/screens/entry-flow.tsx"
+                    data-real-line="130"
+                    data-real-column="17"
+                    data-injected-source="enter-next"
+                  >
+                    <p
+                      data-source-location="src/components/app/screens/entry-flow.tsx:131:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":131,"columnNumber":19,"endLine":131,"endColumn":87,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":131,"column":21}],"hasChildren":true,"parentElement":"div"}'
+                      data-element-type="p"
+                      data-line-number="131"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="131"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="text-[12.5px] font-semibold"
+                    >
+                      晚班外場 · 今天 18:00–22:00
+                    </p>
+                    <p
+                      data-source-location="src/components/app/screens/entry-flow.tsx:132:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":132,"columnNumber":19,"endLine":132,"endColumn":95,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":132,"column":21}],"hasChildren":true,"parentElement":"div"}'
+                      data-element-type="p"
+                      data-line-number="132"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="132"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="text-[11px] text-ink/[0.55]"
+                    >
+                      大安區 · 0.8 km ·
+                      <!-- -->$220<!-- -->/時
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-source-location="src/components/app/screens/entry-flow.tsx:135:15"
+                  data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":135,"columnNumber":15,"endLine":143,"endColumn":21,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":135,"column":19}],"hasChildren":true,"parentElement":"div"}'
+                  data-element-type="div"
+                  data-line-number="135"
+                  data-real-file="src/components/app/screens/entry-flow.tsx"
+                  data-real-line="135"
+                  data-real-column="15"
+                  data-injected-source="enter-next"
+                  class="flex items-center gap-3 rounded-2xl bg-card px-3.5 py-3 ink-line"
+                >
+                  <span
+                    data-source-location="src/components/app/screens/entry-flow.tsx:136:17"
+                    data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":136,"columnNumber":17,"endLine":138,"endColumn":24,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":136,"column":22}],"hasChildren":true,"parentElement":"div"}'
+                    data-element-type="span"
+                    data-line-number="136"
+                    data-real-file="src/components/app/screens/entry-flow.tsx"
+                    data-real-line="136"
+                    data-real-column="17"
+                    data-injected-source="enter-next"
+                    class="flex size-9 items-center justify-center rounded-full bg-secondary"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      data-source-location="src/components/app/screens/entry-flow.tsx:137:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":137,"columnNumber":19,"endLine":137,"endColumn":50,"elementType":"RiShieldCheckLine","tagName":"rishieldcheckline","attributes":[{"name":"size","hasValue":true,"line":137,"column":37}],"hasChildren":false,"parentElement":"span"}'
+                      data-element-type="RiShieldCheckLine"
+                      data-line-number="137"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="137"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="remixicon"
+                    >
+                      <path
+                        d="M12 1L20.2169 2.82598C20.6745 2.92766 21 3.33347 21 3.80217V13.7889C21 15.795 19.9974 17.6684 18.3282 18.7812L12 23L5.6718 18.7812C4.00261 17.6684 3 15.795 3 13.7889V3.80217C3 3.33347 3.32553 2.92766 3.78307 2.82598L12 1ZM12 3.04879L5 4.60434V13.7889C5 15.1263 5.6684 16.3752 6.7812 17.1171L12 20.5963L17.2188 17.1171C18.3316 16.3752 19 15.1263 19 13.7889V4.60434L12 3.04879ZM16.4524 8.22183L17.8666 9.63604L11.5026 16L7.25999 11.7574L8.67421 10.3431L11.5019 13.1709L16.4524 8.22183Z"
+                      ></path></svg
+                  ></span>
+                  <div
+                    data-source-location="src/components/app/screens/entry-flow.tsx:139:17"
+                    data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":139,"columnNumber":17,"endLine":142,"endColumn":23,"elementType":"div","tagName":"div","attributes":[],"hasChildren":true,"parentElement":"div"}'
+                    data-element-type="div"
+                    data-line-number="139"
+                    data-real-file="src/components/app/screens/entry-flow.tsx"
+                    data-real-line="139"
+                    data-real-column="17"
+                    data-injected-source="enter-next"
+                  >
+                    <p
+                      data-source-location="src/components/app/screens/entry-flow.tsx:140:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":140,"columnNumber":19,"endLine":140,"endColumn":77,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":140,"column":21}],"hasChildren":true,"parentElement":"div"}'
+                      data-element-type="p"
+                      data-line-number="140"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="140"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="text-[12.5px] font-semibold"
+                    >
+                      保障與工時一起留下紀錄
+                    </p>
+                    <p
+                      data-source-location="src/components/app/screens/entry-flow.tsx:141:19"
+                      data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":141,"columnNumber":19,"endLine":141,"endColumn":87,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":141,"column":21}],"hasChildren":true,"parentElement":"div"}'
+                      data-element-type="p"
+                      data-line-number="141"
+                      data-real-file="src/components/app/screens/entry-flow.tsx"
+                      data-real-line="141"
+                      data-real-column="19"
+                      data-injected-source="enter-next"
+                      class="text-[11px] text-ink/[0.55]"
+                    >
+                      行前提醒 · QR 報到 · 雙方確認工時
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-source-location="src/components/app/screens/entry-flow.tsx:147:11"
+              data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":147,"columnNumber":11,"endLine":160,"endColumn":17,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":147,"column":15}],"hasChildren":true,"parentElement":"div"}'
+              data-element-type="div"
+              data-line-number="147"
+              data-real-file="src/components/app/screens/entry-flow.tsx"
+              data-real-line="147"
+              data-real-column="11"
+              data-injected-source="enter-next"
+              class="space-y-2 pb-2"
+            >
+              <button
+                data-source-location="src/components/app/ui.tsx:120:5"
+                data-source-stack='{"fileName":"src/components/app/ui.tsx","lineNumber":120,"columnNumber":5,"endLine":122,"endColumn":14,"elementType":"button","tagName":"button","attributes":[{"name":"type","hasValue":true,"line":120,"column":12},{"name":"onClick","hasValue":true,"line":120,"column":24},{"name":"disabled","hasValue":true,"line":120,"column":42},{"name":"className","hasValue":true,"line":120,"column":62},{"name":"aria-label","hasValue":true,"line":120,"column":82}],"hasChildren":true,"parentElement":null}'
+                data-element-type="button"
+                data-line-number="120"
+                data-real-file="src/components/app/ui.tsx"
+                data-real-line="120"
+                data-real-column="5"
+                data-injected-source="enter-next"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 font-semibold transition active:scale-[0.99] disabled:pointer-events-none disabled:opacity-40 bg-lime text-ink hover:brightness-[0.97] border border-ink/10 shadow-[0_2px_0_rgba(20,20,15,0.12)] h-14 px-6 text-[16px] rounded-full w-full"
+              >
+                開始找班<svg
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  data-source-location="src/components/app/screens/entry-flow.tsx:150:15"
+                  data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":150,"columnNumber":15,"endLine":150,"endColumn":45,"elementType":"RiArrowRightLine","tagName":"riarrowrightline","attributes":[{"name":"size","hasValue":true,"line":150,"column":32}],"hasChildren":false,"parentElement":"Button"}'
+                  data-element-type="RiArrowRightLine"
+                  data-line-number="150"
+                  data-real-file="src/components/app/screens/entry-flow.tsx"
+                  data-real-line="150"
+                  data-real-column="15"
+                  data-injected-source="enter-next"
+                  class="remixicon"
+                >
+                  <path
+                    d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
+                  ></path>
+                </svg></button
+              ><button
+                data-source-location="src/components/app/ui.tsx:120:5"
+                data-source-stack='{"fileName":"src/components/app/ui.tsx","lineNumber":120,"columnNumber":5,"endLine":122,"endColumn":14,"elementType":"button","tagName":"button","attributes":[{"name":"type","hasValue":true,"line":120,"column":12},{"name":"onClick","hasValue":true,"line":120,"column":24},{"name":"disabled","hasValue":true,"line":120,"column":42},{"name":"className","hasValue":true,"line":120,"column":62},{"name":"aria-label","hasValue":true,"line":120,"column":82}],"hasChildren":true,"parentElement":null}'
+                data-element-type="button"
+                data-line-number="120"
+                data-real-file="src/components/app/ui.tsx"
+                data-real-line="120"
+                data-real-column="5"
+                data-injected-source="enter-next"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 font-semibold transition active:scale-[0.99] disabled:pointer-events-none disabled:opacity-40 bg-transparent text-ink border border-ink/20 hover:bg-ink/5 h-14 px-6 text-[16px] rounded-full w-full"
+              >
+                使用示範帳號直接進入
+              </button>
+              <p
+                data-source-location="src/components/app/screens/entry-flow.tsx:155:13"
+                data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":155,"columnNumber":13,"endLine":159,"endColumn":17,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":155,"column":15}],"hasChildren":true,"parentElement":"div"}'
+                data-element-type="p"
+                data-line-number="155"
+                data-real-file="src/components/app/screens/entry-flow.tsx"
+                data-real-line="155"
+                data-real-column="13"
+                data-injected-source="enter-next"
+                class="pt-1 text-center text-[10.5px] leading-relaxed text-ink/60"
+              >
+                示範帳號已填好資料與班次，最適合快速看完整流程。<br
+                  data-source-location="src/components/app/screens/entry-flow.tsx:157:15"
+                  data-source-stack='{"fileName":"src/components/app/screens/entry-flow.tsx","lineNumber":157,"columnNumber":15,"endLine":157,"endColumn":21,"elementType":"br","tagName":"br","attributes":[],"hasChildren":false,"parentElement":"p"}'
+                  data-element-type="br"
+                  data-line-number="157"
+                  data-real-file="src/components/app/screens/entry-flow.tsx"
+                  data-real-line="157"
+                  data-real-column="15"
+                  data-injected-source="enter-next"
+                />所有職缺、店家與交易皆為虛構資料。
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!--$--><!--/$-->
+    <div
+      role="region"
+      aria-label="Notifications (F8)"
+      tabindex="-1"
+      style="pointer-events: none"
+    >
+      <ol
+        tabindex="-1"
+        data-source-location="src/components/ui/toaster.tsx:32:7"
+        data-source-stack='{"fileName":"src/components/ui/toaster.tsx","lineNumber":32,"columnNumber":7,"endLine":32,"endColumn":24,"elementType":"ToastViewport","tagName":"toastviewport","attributes":[],"hasChildren":false,"parentElement":"ToastProvider"}'
+        data-element-type="ToastViewport"
+        data-line-number="32"
+        data-real-file="src/components/ui/toaster.tsx"
+        data-real-line="32"
+        data-real-column="7"
+        data-injected-source="enter-next"
+        class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"
+      ></ol>
+    </div>
+    <section
+      aria-label="Notifications alt+T"
+      tabindex="-1"
+      aria-live="polite"
+      aria-relevant="additions text"
+      aria-atomic="false"
+      data-react-aria-top-layer="true"
+    ></section>
+    <script id="_R_">
+      (globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({
+        otherChunks: [
+          "static/chunks/2qev-b8-h9yrr.js",
+          "static/chunks/0ho6eaznvywy4.js",
+          "static/chunks/3yrlf9oelhpo1.js",
+          "static/chunks/1zf789eey61tq.js",
+        ],
+        runtimeModuleIds: [73801],
+      });
+    </script>
+    <script src="/_next/static/chunks/2qev-b8-h9yrr.js" async=""></script>
+    <script>
+      (self.__next_f = self.__next_f || []).push([0]);
+    </script>
+    <script>
+      self.__next_f.push([
+        1,
+        '1:"$Sreact.fragment"\n2:"/_next/static/chunks/0terahuc71xx_.js"\n3:"/_next/static/chunks/39tr8-7yuq8y5.js"\n4:I[92842,["$2","$3"],"default"]\n5:I[23341,["$2","$3"],"default"]\n6:I[86425,["$2","$3"],"default"]\nb:"/_next/static/chunks/0me_6gbxle45b.js"\nc:"/_next/static/chunks/394h086drae9m.js"\nd:"/_next/static/chunks/0w6uk9_0gds7c.js"\ne:"/_next/static/chunks/3gn2krk1bnznr.js"\nf:"/_next/static/chunks/1zaejljbpdvae.js"\n10:I[60149,["$b","$c","$3","$d","$e","$f"],"EntryFlow"]\n11:I[1461,["$2","$3"],"OutletBoundary"]\n12:"$Sreact.suspense"\n14:"ViewportBoundary"\n15:I[1461,["$2","$3"],"$14"]\n17:"MetadataBoundary"\n18:I[1461,["$2","$3"],"$17"]\n1a:"/_next/static/chunks/1ngfl2z8x-kw1.js"\n1b:I[24839,["$1a","$3"],"default"]\n:HL["/_next/static/chunks/277ceev7ie-hw.css","style"]\n:HL["/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.3xdfs0-p_zi4c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]\n:HL["/_next/static/media/ibm_plex_mono_latin_500_normal-s.p.11q3guvgd1r20.woff2","font",{"crossOrigin":"","type":"font/woff2"}]\n:HL["/_next/static/media/ibm_plex_sans_latin_400_normal-s.p.1xf5nwxyfigak.woff2","font",{"crossOrigin":"","type":"font/woff2"}]\n:HL["/_next/static/media/ibm_plex_sans_latin_500_normal-s.p.2i4a1iuj6lbvw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]\n:HL["/_next/static/media/ibm_plex_sans_latin_600_normal-s.p.2ovda_azncp9b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]\n7:X\na:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"data-source-location":"src/app/(root)/page.tsx:9:10","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/page.tsx\\",\\"lineNumber\\":9,\\"columnNumber\\":10,\\"endLine\\":9,\\"endColumn\\":23,\\"elementType\\":\\"EntryFlow\\",\\"tagName\\":\\"entryflow\\",\\"attributes\\":[],\\"hasChildren\\":false,\\"parentElement\\":null}","data-element-type":"EntryFlow","data-line-number":"9","data-real-file":"src/app/(root)/page.tsx","data-real-line":"9","data-real-column":"10","data-injected-source":"enter-next"}],[["$","script","script-0",{"src":"/_next/static/chunks/0w6uk9_0gds7c.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3gn2krk1bnznr.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/1zaejljbpdvae.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":false,"v":null}}]]\n8:[["children",{"s":"(root)","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/277ceev7ie-hw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0me_6gbxle45b.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/394h086drae9m.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/39tr8-7yuq8y5.js","async":true,"nonce":"$undefined"}]],"$L9"]}],"p":false,"v":null},"c":"$Qa"}]]\n0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$5","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/_next/static/chunks/0terahuc71xx_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/39tr8-7yuq8y5.js","async":true,"nonce":"$undefined"}]],"template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\\"Segoe UI\\",Roboto,Helvetica,Arial,sans-serif,\\"Apple Color Emoji\\",\\"Segoe UI Emoji\\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1b",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/277ceev7ie-hw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"34gXzpKwUV_dOCKMVUnWx"}\n1d:I[66412,["$b","$c","$3"],"I18nProvider"]\n1e:I[5414,["$b","$c","$3"],"Providers"]\n7:C\n9:["$","html",null,{"lang":"zh-Hant","dir":"ltr","data-enter-public-root":"$undefined","children":[["$","head",null,{"children":["$L1c",null]}],["$","body",null,{"data-source-location":"src/app/(root)/layout.tsx:36:7","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":36,\\"columnNumber\\":7,\\"endLine\\":50,\\"endColumn\\":14,\\"elementType\\":\\"body\\",\\"tagName\\":\\"body\\",\\"attributes\\":[{\\"name\\":\\"className\\",\\"hasValue\\":true,\\"line\\":36,\\"column\\":12}],\\"hasChildren\\":true,\\"parentElement\\":\\"html\\"}","data-element-type":"body","data-line-number":"36","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"36","data-real-column":"7","data-injected-source":"enter-next","className":"NYpNHa_variable x78UNa_variable min-h-screen bg-background font-sans text-foreground antialiased","children":[["$","a",null,{"data-source-location":"src/app/(root)/layout.tsx:37:9","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":37,\\"columnNumber\\":9,\\"endLine\\":42,\\"endColumn\\":13,\\"elementType\\":\\"a\\",\\"tagName\\":\\"a\\",\\"attributes\\":[{\\"name\\":\\"href\\",\\"hasValue\\":true,\\"line\\":38,\\"column\\":10},{\\"name\\":\\"className\\",\\"hasValue\\":true,\\"line\\":39,\\"column\\":10}],\\"hasChildren\\":true,\\"parentElement\\":\\"body\\"}","data-element-type":"a","data-line-number":"37","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"37","data-real-column":"9","data-injected-source":"enter-next","href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper focus:outline-none focus:ring-2 focus:ring-ring","children":"跳到主要內容"}],["$","$L1d",null,{"data-source-location":"src/app/(root)/layout.tsx:43:9","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":43,\\"columnNumber\\":9,\\"endLine\\":47,\\"endColumn\\":24,\\"elementType\\":\\"I18nProvider\\",\\"tagName\\":\\"i18nprovider\\",\\"attributes\\":[{\\"name\\":\\"lang\\",\\"hasValue\\":true,\\"line\\":43,\\"column\\":22},{\\"name\\":\\"dictionary\\",\\"hasValue\\":true,\\"line\\":43,\\"column\\":34}],\\"hasChildren\\":true,\\"parentElement\\":\\"body\\"}","data-element-type":"I18nProvider","data-line-number":"43","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"43","data-real-column":"9","data-injected-source":"enter-next","lang":"zh-Hant","dictionary":{"common.appName":"有班","nav.skip":"跳到主要內容","home.hero.title":"今天有空，就有班","home.hero.subtitle":"找班、應徵、報到、下工、領薪，一次看懂。","seo.home.title":"今天有空，就有班","seo.home.description":"打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。","seo.jobs.title":"找班","seo.jobs.description":"今日可上班、附近與推薦職缺，依日期、時段、距離、時薪與排序篩選適合的打工班次。","seo.job-detail.title":"職缺詳情","seo.job-detail.description":"查看職缺的日期時段、時薪與預估薪資、工作內容、交通方式、服裝攜帶物與保障狀態。","seo.invites.title":"邀請","seo.invites.description":"曾合作店家的回任邀請、收藏店家優先邀請與技能推薦，接受或婉拒都在這裡。","seo.shifts.title":"上工","seo.shifts.description":"已錄取班次的行前確認、到店報到、上工中狀態、下工打卡與工時確認。","seo.shift-detail.title":"班次詳情","seo.shift-detail.description":"單一班次的行前資訊、取消規則、QR 報到、上工與下工流程、評價與薪資狀態。","seo.messages.title":"訊息","seo.messages.description":"已配對店家的對話、應徵結果與班前提醒等系統通知，以及客服支援。","seo.me.title":"我的","seo.me.description":"錢包與提領、信任檔案、個人資料、可上工偏好、加保保障中心、通知與隱私設定。","seo.me-section.title":"我的設定","seo.me-section.description":"錢包、信任檔案、個人資料、可上工時段、保障中心、通知與隱私等紀錄與設定。","seo.employer.title":"商家後台","seo.employer.description":"店家發布職缺、審視應徵者信任摘要、產生當日報到 QR、確認工時與回報未到。","seo.disputes.title":"爭議與申訴","seo.disputes.description":"未到回報、工時與現場不符的申訴流程、證據比對與平台處理原則說明。","notFound.title":"找不到這個頁面","notFound.actions.backHome":"回到有班"},"children":["$","$L1e",null,{"data-source-location":"src/app/(root)/layout.tsx:44:11","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":44,\\"columnNumber\\":11,\\"endLine\\":46,\\"endColumn\\":23,\\"elementType\\":\\"Providers\\",\\"tagName\\":\\"providers\\",\\"attributes\\":[],\\"hasChildren\\":true,\\"parentElement\\":\\"I18nProvider\\"}","data-element-type":"Providers","data-line-number":"44","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"44","data-real-column":"11","data-injected-source":"enter-next","children":"$L1f"}]}],"$L20","$L21"]}]]}]\n22:I[12694,["$b","$c","$3"],"DemoProvider"]\n23:I[746,["$b","$c","$3"],"EnterAnalytics"]\n1f:["$","$L22",null,{"data-source-location":"src/app/(root)/layout.tsx:45:13","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":45,\\"columnNumber\\":13,\\"endLine\\":45,\\"endColumn\\":52,\\"elementType\\":\\"DemoProvider\\",\\"tagName\\":\\"demoprovider\\",\\"attributes\\":[],\\"hasChildren\\":true,\\"parentElement\\":\\"Providers\\"}","data-element-type":"DemoProvider","data-line-number":"45","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"45","data-real-column":"13","data-injected-source":"enter-next","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]\n20:["$","$L23",null,{"data-source-location":"src/app/(root)/layout.tsx:48:9","data-source-stack":"{\\"fileName\\":\\"src/app/(root)/layout.tsx\\",\\"lineNumber\\":48,\\"columnNumber\\":9,\\"endLine\\":48,\\"endColumn\\":27,\\"elementType\\":\\"EnterAnalytics\\",\\"tagName\\":\\"enteranalytics\\",\\"attributes\\":[],\\"hasChildren\\":false,\\"parentElement\\":\\"body\\"}","data-element-type":"EnterAnalytics","data-line-number":"48","data-real-file":"src/app/(root)/layout.tsx","data-real-line":"48","data-real-column":"9","data-injected-source":"enter-next"}]\n21:null\n24:T1e56,(function () {\n  if (window.__enterPreviewInstrumentation__) return;\n  window.__enterPreviewInstrumentation__ = true;\n  window.__earlyErrors__ = [];\n  window.__earlyConsoleLogs__ = [];\n\n  var limitWorkerErrors = function () {\n    var workerErrors = window.__earlyErrors__.filter(function (e) { return e.type === \'worker\'; });\n    if (workerErrors.length \u003e 100) {\n      window.__earlyErrors__.splice(window.__earlyErrors__.indexOf(workerErrors[0]), 1);\n    }\n  };\n  var earlyWorkerErrorHandler = function (event) {\n    var detail = event.detail;\n    if (!detail || typeof detail.url !== \'string\' || typeof detail.message !== \'string\') return;\n    window.__earlyErrors__.push(Object.assign({}, detail, { type: \'worker\' }));\n    limitWorkerErrors();\n  };\n  window.addEventListener(\'enter:worker-error\', earlyWorkerErrorHandler);\n  if (window.Worker \u0026\u0026 !window.__enterWorkerErrorsInstalled__) {\n    window.Worker = new Proxy(window.Worker, {\n      construct: function (target, args, newTarget) {\n        var worker = Reflect.construct(target, args, newTarget);\n        var url = typeof args[0] === \'string\' ? args[0]\n          : args[0] instanceof URL ? URL.prototype.toString.call(args[0]) : \'[unknown worker URL]\';\n        worker.addEventListener(\'error\', function (event) {\n          window.dispatchEvent(new CustomEvent(\'enter:worker-error\', { detail: {\n            url: url, message: event.message || \'\', timestamp: Date.now(),\n            stack: (event.error \u0026\u0026 event.error.stack) || (event.filename\n              ? \'at \' + event.filename + \':\' + event.lineno + \':\' + event.colno : undefined)\n          } }));\n        });\n        return worker;\n      }\n    });\n    window.__enterWorkerErrorsInstalled__ = true;\n  }\n\n  var earlyErrorHandler = function (event) {\n    var target = event.target;\n    if (target \u0026\u0026 [\'SCRIPT\', \'LINK\', \'IMG\'].indexOf(target.tagName) !== -1) {\n      var isStylesheet = target.tagName === \'LINK\' \u0026\u0026\n        String(target.rel || \'\').toLowerCase().split(/\\s+/).indexOf(\'stylesheet\') !== -1;\n      window.__earlyErrors__.push({\n        type: \'resource\',\n        resourceType: target.tagName === \'SCRIPT\' ? \'script\' : target.tagName === \'IMG\' ? \'image\' : isStylesheet ? \'stylesheet\' : \'link\',\n        url: target.currentSrc || target.src || target.href || \'\',\n        timestamp: Date.now()\n      });\n      return;\n    }\n    if (target !== window \u0026\u0026 !event.message \u0026\u0026 !event.error) return;\n    window.__earlyErrors__.push({\n      type: \'error\', message: event.message, filename: event.filename, lineno: event.lineno, colno: event.colno,\n      error: event.error ? { name: event.error.name, message: event.error.message, stack: event.error.stack } : null,\n      timestamp: Date.now()\n    });\n  };\n  window.addEventListener(\'error\', earlyErrorHandler, true);\n\n  var earlyRejectionHandler = function (event) {\n    var reason = event.reason;\n    window.__earlyErrors__.push({\n      type: \'unhandledrejection\',\n      reason: reason instanceof Error ? { name: reason.name, message: reason.message, stack: reason.stack } : String(reason),\n      timestamp: Date.now()\n    });\n  };\n  window.addEventListener(\'unhandledrejection\', earlyRejectionHandler, true);\n\n  var originalConsoleError = console.error;\n  var originalConsoleWarn = console.warn;\n  var serialize = function (arg) {\n    if (arg instanceof Error) return { name: arg.name, message: arg.message, stack: arg.stack };\n    try { return String(arg); } catch (e) { return \'[Unstringifiable]\'; }\n  };\n  console.error = function () {\n    var args = Array.prototype.slice.call(arguments);\n    originalConsoleError.apply(console, args);\n    window.__earlyConsoleLogs__.push({ type: \'error\', args: args.map(serialize), timestamp: Date.now() });\n  };\n  console.warn = function () {\n    var args = Array.prototype.slice.call(arguments);\n    originalConsoleWarn.apply(console, args);\n    window.__earlyConsoleLogs__.push({ type: \'warn\', args: args.map(serialize), timestamp: Date.now() });\n  };\n\n  window.__cleanupEarlyErrorHandlers__ = function () {\n    window.removeEventListener(\'enter:worker-error\', earlyWorkerErrorHandler);\n    window.removeEventListener(\'error\', earlyErrorHandler, true);\n    window.removeEventListener(\'unhandledrejection\', earlyRejectionHandler, true);\n    console.error = originalConsoleError;\n    console.warn = originalConsoleWarn;\n    delete window.__cleanupEarlyErrorHandlers__;\n  };\n\n  var editorOrigins = ["https://enter.converge.ai","https://beta.enter.converge.ai","https://enter.pro","https://www.enter.pro","https://beta.enter.pro","https://converge-app.dev.knoffice.tech","https://codia-web.preview.dev.knoffice.tech"];\n  var allowedEditorOrigin = function (origin) {\n    var url;\n    try { url = new URL(String(origin)); } catch (error) { return false; }\n    var host = url.hostname.toLowerCase();\n    if (host === \'localhost\' || host === \'127.0.0.1\' || host === \'[::1]\') {\n      return url.protocol === \'http:\' || url.protocol === \'https:\';\n    }\n    return url.protocol === \'https:\' \u0026\u0026 editorOrigins.indexOf(url.origin) !== -1;\n  };\n\n  window.addEventListener(\'message\', function (event) {\n    if (!event.data || event.data.type !== \'inject-script\') return;\n    // 预览页会被任意站点嵌入，只有编辑器父窗口能注入脚本。\n    if (!window.parent || event.source !== window.parent) return;\n    if (!allowedEditorOrigin(event.origin)) return;\n    try {\n      var script = document.createElement(\'script\');\n      script.textContent = event.data.script;\n      document.head.appendChild(script);\n    } catch (error) {\n      console.error(\'Failed to execute injector script:\', error);\n    }\n  });\n\n  var notifyPreviewUpdate = function (trigger) {\n    var detail = { trigger: trigger };\n    window.__enterPreviewUpdate__ = detail;\n    window.dispatchEvent(new CustomEvent(\'enter:preview-update\', { detail: detail }));\n  };\n  window.__enterNotifyPreviewUpdate__ = notifyPreviewUpdate;\n\n  var isHmrSocket = function (url) {\n    try {\n      var path = new URL(String(url), window.location.href).pathname;\n      return /\\/_next\\/(webpack-)?hmr$/.test(path);\n    } catch (e) { return false; }\n  };\n  var hmrSignal = function (message) {\n    var kind = message \u0026\u0026 (message.type || message.action);\n    if (kind === \'building\' || kind === \'reloadPage\' || kind === \'serverComponentChanges\') return \'build-start\';\n    if (kind === \'serverError\') return \'build-error\';\n    if (kind === \'built\' || kind === \'sync\') {\n      return message.errors \u0026\u0026 message.errors.length ? \'build-error\' : \'build-end\';\n    }\n    return null;\n  };\n  if (window.WebSocket \u0026\u0026 !window.__enterHmrObserverInstalled__) {\n    var NativeWebSocket = window.WebSocket;\n    var seenSync = false;\n    var lastSignal = null;\n    var lastSignalAt = 0;\n    window.WebSocket = new Proxy(NativeWebSocket, {\n      construct: function (target, args, newTarget) {\n        var socket = Reflect.construct(target, args, newTarget);\n        if (isHmrSocket(args[0])) {\n          socket.addEventListener(\'message\', function (event) {\n            if (typeof event.data !== \'string\') return;\n            var message;\n            try { message = JSON.parse(event.data); } catch (e) { return; }\n            var signal = hmrSignal(message);\n            if (!signal) return;\n            var kind = message.type || message.action;\n            if (kind === \'sync\' \u0026\u0026 !seenSync) {\n              seenSync = true;\n              if (signal === \'build-end\') return;\n            }\n            var now = Date.now();\n            if (signal === lastSignal \u0026\u0026 now - lastSignalAt \u003c 100) return;\n            lastSignal = signal;\n            lastSignalAt = now;\n            notifyPreviewUpdate(signal);\n          });\n        }\n        return socket;\n      }\n    });\n    window.__enterHmrObserverInstalled__ = true;\n  }\n})();1c:[["$","script",null,{"id":"enter-preview-instrumentation","dangerouslySetInnerHTML":{"__html":"$24"}}],"$L25"]\n26:T588,window.__routers__=[{"name":"home","path":"/"},{"name":"jobs","path":"/jobs/"},{"name":"job-detail (job-1)","path":"/jobs/job-1/"},{"name":"job-detail (job-2)","path":"/jobs/job-2/"},{"name":"job-detail (job-3)","path":"/jobs/job-3/"},{"name":"job-detail (job-4)","path":"/jobs/job-4/"},{"name":"job-detail (job-5)","path":"/jobs/job-5/"},{"name":"job-detail (job-6)","path":"/jobs/job-6/"},{"name":"job-detail (job-7)","path":"/jobs/job-7/"},{"name":"job-detail (job-8)","path":"/jobs/job-8/"},{"name":"invites","path":"/invites/"},{"name":"shifts","path":"/shifts/"},{"name":"shift-detail (shift-1)","path":"/shifts/shift-1/"},{"name":"shift-detail (shift-2)","path":"/shifts/shift-2/"},{"name":"shift-detail (shift-3)","path":"/shifts/shift-3/"},{"name":"shift-detail (shift-4)","path":"/shifts/shift-4/"},{"name":"shift-detail (shift-5)","path":"/shifts/shift-5/"},{"name":"messages","path":"/messages/"},{"name":"me","path":"/me/"},{"name":"me-section (wallet)","path":"/me/wallet/"},{"name":"me-section (trust)","path":"/me/trust/"},{"name":"me-section (profile)","path":"/me/profile/"},{"name":"me-section (availability)","path":"/me/availability/"},{"name":"me-section (insurance)","path":"/me/insurance/"},{"name":"me-section (notifications)","path":"/me/notifications/"},{"name":"me-section (privacy)","path":"/me/privacy/"},{"name":"employer","path":"/employer/"},{"name":"disputes","path":"/disputes/"}];25:["$","script",null,{"id":"enter-preview-routes","dangerouslySetInnerHTML":{"__html":"$26"}}]\n16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]\n27:I[9720,["$2","$3"],"IconMark"]\n13:null\n19:[["$","title","0",{"children":"今天有空，就有班 | 有班"}],["$","meta","1",{"name":"description","content":"打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"}],["$","meta","2",{"name":"application-name","content":"有班"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"name":"enter-route","content":"home"}],["$","meta","5",{"name":"enter-indexing","content":"noindex"}],["$","meta","6",{"name":"enter-page-name","content":"啟動"}],["$","meta","7",{"property":"og:title","content":"今天有空，就有班"}],["$","meta","8",{"property":"og:description","content":"打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"}],["$","meta","9",{"property":"og:site_name","content":"有班"}],["$","meta","10",{"property":"og:locale","content":"zh_TW"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"今天有空，就有班"}],["$","meta","14",{"name":"twitter:description","content":"打工找班的行動應用原型：看時薪與地點、應徵班次、到店報到、確認工時、追蹤薪資，一次走完。"}],["$","link","15",{"rel":"icon","href":"/favicon.ico"}],["$","$L27","16",{}]]\n',
+      ]);
+    </script>
+    
+    
+  </body>
+</html>
