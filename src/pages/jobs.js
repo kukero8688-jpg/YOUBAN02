@@ -2,7 +2,13 @@
 export default e=>{
   "use strict";
   var n=e.i(50629),a=e.i(83331),t=e.i(40635),s=e.i(25778),r=e.i(53864),l=e.i(12694),c=e.i(33384),o=e.i(20013),m=e.i(47221);
-  let i="2026-11-30",u=["餐飲","活動","零售","物流","展場"],d=["早班 06–12","午班 12–18","晚班 18–24","夜班 00–06"],p={query:"",date:"all",slots:[],distance:0,categories:[],minRate:0,instant:!1,sort:"nearest"},b=[{value:"all",label:"不限日期"},{value:"today",label:"今天"},{value:"3days",label:"未來三天"},{value:"week",label:"本週"}];
+  let i="2026-11-30",u=["餐飲","活動","零售","物流","展場"],d=["早班 06–12","午班 12–18","晚班 18–24","夜班 00–06"],p={query:"",date:"all",slots:[],distance:0,categories:[],minRate:0,instant:!1,sort:"nearest"},b=[{value:"all",label:"不限日期"},{value:"today",label:"今天"},{value:"3days",label:"未來三天"},{value:"week",label:"本週"}],
+  areasByCity={"台北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"新北市":["板橋區","三重區","中和區","永和區","新莊區","新店區","土城區","蘆洲區","汐止區","樹林區","鶯歌區","三峽區","淡水區","瑞芳區","五股區","泰山區","林口區","深坑區","石碇區","坪林區","三芝區","石門區","八里區","平溪區","雙溪區","貢寮區","金山區","萬里區","烏來區"],"桃園市":["桃園區","中壢區","大溪區","楊梅區","蘆竹區","大園區","龜山區","八德區","龍潭區","平鎮區","新屋區","觀音區","復興區"],"台中市":["中區","東區","南區","西區","北區","西屯區","南屯區","北屯區","豐原區","大里區","太平區","清水區","沙鹿區","大甲區","東勢區","梧棲區","烏日區","神岡區","大肚區","大雅區","后里區","霧峰區","潭子區","龍井區","外埔區","和平區","石岡區","大安區","新社區"],"台南市":["中西區","東區","南區","北區","安平區","安南區","永康區","歸仁區","新化區","左鎮區","玉井區","楠西區","南化區","仁德區","關廟區","龍崎區","官田區","麻豆區","佳里區","西港區","七股區","將軍區","學甲區","北門區","新營區","後壁區","白河區","東山區","六甲區","下營區","柳營區","鹽水區","善化區","大內區","山上區","新市區","安定區"],"高雄市":["新興區","前金區","苓雅區","鹽埕區","鼓山區","旗津區","前鎮區","三民區","楠梓區","小港區","左營區","仁武區","大社區","岡山區","路竹區","阿蓮區","田寮區","燕巢區","橋頭區","梓官區","彌陀區","永安區","湖內區","鳳山區","大寮區","林園區","鳥松區","大樹區","旗山區","美濃區","六龜區","內門區","杉林區","甲仙區","桃源區","那瑪夏區","茂林區","茄萣區"]},
+  cities=[{name:"台北市",latitude:25.033,longitude:121.5654},{name:"新北市",latitude:25.012,longitude:121.4657},{name:"桃園市",latitude:24.9937,longitude:121.301},{name:"台中市",latitude:24.1477,longitude:120.6736},{name:"台南市",latitude:22.9999,longitude:120.2269},{name:"高雄市",latitude:22.6273,longitude:120.3014}],
+  distance=(e,n)=>{let a=Math.PI/180,t=(n.latitude-e.latitude)*a,s=(n.longitude-e.longitude)*a,r=Math.sin(t/2)**2+Math.cos(e.latitude*a)*Math.cos(n.latitude*a)*Math.sin(s/2)**2;return 12742*Math.asin(Math.sqrt(r))};
+  // District labels follow the MIT-licensed use-tw-zipcode dataset; see THIRD_PARTY_NOTICES.md.
+  let areaOptions={"台北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"基隆市":["仁愛區","信義區","中正區","中山區","安樂區","暖暖區","七堵區"],"新北市":["萬里區","金山區","板橋區","汐止區","深坑區","石碇區","瑞芳區","平溪區","雙溪區","貢寮區","新店區","坪林區","烏來區","永和區","中和區","土城區","三峽區","樹林區","鶯歌區","三重區","新莊區","泰山區","林口區","蘆洲區","五股區","八里區","淡水區","三芝區","石門區"],"桃園市":["中壢區","平鎮區","龍潭區","楊梅區","新屋區","觀音區","桃園區","龜山區","八德區","大溪區","復興區","大園區","蘆竹區"],"新竹市":["東區","北區","香山區"],"新竹縣":["竹北市","湖口鄉","新豐鄉","新埔鎮","關西鎮","芎林鄉","寶山鄉","竹東鎮","五峰鄉","橫山鄉","尖石鄉","北埔鄉","峨眉鄉"],"苗栗縣":["竹南鎮","頭份市","三灣鄉","南庄鄉","獅潭鄉","後龍鎮","通霄鎮","苑裡鎮","苗栗市","造橋鄉","頭屋鄉","公館鄉","大湖鄉","泰安鄉","銅鑼鄉","三義鄉","西湖鄉","卓蘭鎮"],"台中市":["中區","東區","南區","西區","北區","北屯區","西屯區","南屯區","太平區","大里區","霧峰區","烏日區","豐原區","后里區","石岡區","東勢區","和平區","新社區","潭子區","大雅區","神岡區","大肚區","沙鹿區","龍井區","梧棲區","清水區","大甲區","外埔區","大安區"],"彰化縣":["彰化市","芬園鄉","花壇鄉","秀水鄉","鹿港鎮","福興鄉","線西鄉","和美鎮","伸港鄉","員林市","社頭鄉","永靖鄉","埔心鄉","溪湖鎮","大村鄉","埔鹽鄉","田中鎮","北斗鎮","田尾鄉","埤頭鄉","溪州鄉","竹塘鄉","二林鎮","大城鄉","芳苑鄉","二水鄉"],"南投縣":["南投市","中寮鄉","草屯鎮","國姓鄉","埔里鎮","仁愛鄉","名間鄉","集集鎮","水里鄉","魚池鄉","信義鄉","竹山鎮","鹿谷鄉"],"雲林縣":["斗南鎮","大埤鄉","虎尾鎮","土庫鎮","褒忠鄉","東勢鄉","臺西鄉","崙背鄉","麥寮鄉","斗六市","林內鄉","古坑鄉","莿桐鄉","西螺鎮","二崙鄉","北港鎮","水林鄉","口湖鄉","四湖鄉","元長鄉"],"嘉義市":["東區","西區"],"嘉義縣":["番路鄉","梅山鄉","竹崎鄉","阿里山","中埔鄉","大埔鄉","水上鄉","鹿草鄉","太保市","朴子市","東石鄉","六腳鄉","新港鄉","民雄鄉","大林鎮","溪口鄉","義竹鄉","布袋鎮"],"台南市":["中西區","東區","南區","北區","安平區","安南區","永康區","歸仁區","新化區","左鎮區","玉井區","楠西區","南化區","仁德區","關廟區","龍崎區","官田區","麻豆區","佳里區","西港區","七股區","將軍區","學甲區","北門區","新營區","後壁區","白河區","東山區","六甲區","下營區","柳營區","鹽水區","善化區","大內區","山上區","新市區","安定區"],"高雄市":["新興區","前金區","苓雅區","鹽埕區","鼓山區","旗津區","前鎮區","三民區","楠梓區","小港區","左營區","仁武區","大社區","東沙群島","南沙群島","岡山區","路竹區","阿蓮區","田寮區","燕巢區","橋頭區","梓官區","彌陀區","永安區","湖內區","鳳山區","大寮區","林園區","鳥松區","大樹區","旗山區","美濃區","六龜區","內門區","杉林區","甲仙區","桃源區","那瑪夏區","茂林區","茄萣區"],"屏東縣":["屏東市","三地門鄉","霧臺鄉","瑪家鄉","九如鄉","里港鄉","高樹鄉","鹽埔鄉","長治鄉","麟洛鄉","竹田鄉","內埔鄉","萬丹鄉","潮州鎮","泰武鄉","來義鄉","萬巒鄉","崁頂鄉","新埤鄉","南州鄉","林邊鄉","東港鎮","琉球鄉","佳冬鄉","新園鄉","枋寮鄉","枋山鄉","春日鄉","獅子鄉","車城鄉","牡丹鄉","恆春鎮","滿州鄉"],"台東縣":["臺東市","綠島鄉","蘭嶼鄉","延平鄉","卑南鄉","鹿野鄉","關山鎮","海端鄉","池上鄉","東河鄉","成功鎮","長濱鄉","太麻里鄉","金峰鄉","大武鄉","達仁鄉"],"花蓮縣":["花蓮市","新城鄉","秀林鄉","吉安鄉","壽豐鄉","鳳林鎮","光復鄉","豐濱鄉","瑞穗鄉","萬榮鄉","玉里鎮","卓溪鄉","富里鄉"],"宜蘭縣":["宜蘭市","頭城鎮","礁溪鄉","壯圍鄉","員山鄉","羅東鎮","三星鄉","大同鄉","五結鄉","冬山鄉","蘇澳鎮","南澳鄉","釣魚台列嶼"],"澎湖縣":["馬公市","西嶼鄉","望安鄉","七美鄉","白沙鄉","湖西鄉"],"金門縣":["金沙鎮","金湖鎮","金寧鄉","金城鎮","烈嶼鄉","烏坵鄉"],"連江縣":["南竿鄉","北竿鄉","莒光鄉","東引鄉"]},
+  cityCenters=[{name:"台北市",latitude:25.033,longitude:121.5654},{name:"基隆市",latitude:25.1283,longitude:121.7419},{name:"新北市",latitude:25.012,longitude:121.4657},{name:"桃園市",latitude:24.9937,longitude:121.301},{name:"新竹市",latitude:24.8138,longitude:120.9675},{name:"新竹縣",latitude:24.839,longitude:121.007},{name:"苗栗縣",latitude:24.56,longitude:120.82},{name:"台中市",latitude:24.1477,longitude:120.6736},{name:"彰化縣",latitude:24.0717,longitude:120.541},{name:"南投縣",latitude:23.9157,longitude:120.685},{name:"雲林縣",latitude:23.7092,longitude:120.431},{name:"嘉義市",latitude:23.4801,longitude:120.449},{name:"嘉義縣",latitude:23.459,longitude:120.333},{name:"台南市",latitude:22.9999,longitude:120.2269},{name:"高雄市",latitude:22.6273,longitude:120.3014},{name:"屏東縣",latitude:22.676,longitude:120.493},{name:"台東縣",latitude:22.755,longitude:121.145},{name:"花蓮縣",latitude:23.987,longitude:121.601},{name:"宜蘭縣",latitude:24.757,longitude:121.753},{name:"澎湖縣",latitude:23.57,longitude:119.57},{name:"金門縣",latitude:24.45,longitude:118.32},{name:"連江縣",latitude:26.16,longitude:119.95}];
   function x({title:e,count:t,href:r}){
     return(0,n.jsxs)("div",{
       "data-source-location":"src/components/app/screens/jobs-screen.tsx:101:5","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":101,"columnNumber":5,"endLine":111,"endColumn":11,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":101,"column":9}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"101","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"101","data-real-column":"5","data-injected-source":"enter-next",
@@ -39,19 +45,47 @@ export default e=>{
     "JobsScreen",
     0,
     function(){
-      let{state:e}=(0,l.useDemo)(),[N,j]=(0,t.useState)(p),[h,f]=(0,t.useState)(p),[y,C]=(0,t.useState)(!1),
+      let{state:e}=(0,l.useDemo)(),[N,j]=(0,t.useState)(p),[h,f]=(0,t.useState)(p),[y,C]=(0,t.useState)(!1),[locationOpen,setLocationOpen]=(0,t.useState)(!1),[position,setPosition]=(0,t.useState)(null),[locationStatus,setLocationStatus]=(0,t.useState)("正在取得位置…"),[selectedCity,setSelectedCity]=(0,t.useState)(e.profile.city),[selectedAreas,setSelectedAreas]=(0,t.useState)(e.profile.areas),_detectedLocation=(0,t.useRef)({city:null,district:null}),
+      _locationEffect=(0,t.useEffect)(()=>{
+        if(!navigator.geolocation){setLocationStatus("此裝置不支援定位");return}
+        let watchId=navigator.geolocation.watchPosition(({coords})=>{
+          let point={latitude:coords.latitude,longitude:coords.longitude};
+          setPosition(point);
+          let city=cityCenters.reduce((best,item)=>distance(point,item)<distance(point,best)?item:best,cityCenters[0]);
+          if(distance(point,city)<120){
+            let cityChanged=_detectedLocation.current.city!==city.name;
+            if(cityChanged){
+              setSelectedCity(city.name);
+              setSelectedAreas([])
+            }
+            if(city.name==="台北市"){
+              let taipeiCenters={"中正區":[25.0324,121.5199],"大同區":[25.0636,121.513],"中山區":[25.064,121.533],"松山區":[25.05,121.577],"大安區":[25.026,121.543],"萬華區":[25.035,121.499],"信義區":[25.033,121.57],"士林區":[25.092,121.525],"北投區":[25.132,121.498],"內湖區":[25.083,121.589],"南港區":[25.055,121.607],"文山區":[24.989,121.57]};
+              let district=Object.entries(taipeiCenters).reduce((best,[name,coords])=>distance(point,{latitude:coords[0],longitude:coords[1]})<distance(point,{latitude:best[1][0],longitude:best[1][1]})?[name,coords]:best,Object.entries(taipeiCenters)[0])[0];
+              if(cityChanged||_detectedLocation.current.district!==district)setSelectedAreas([district]);
+              _detectedLocation.current={city:city.name,district}
+            }else if(cityChanged){
+              _detectedLocation.current={city:city.name,district:null}
+            }
+          }
+          setLocationStatus("已更新目前位置")
+        },()=>setLocationStatus("無法取得位置，請確認定位權限"),{enableHighAccuracy:!0,maximumAge:5000,timeout:15000});
+        return()=>navigator.geolocation.clearWatch(watchId)
+      },[]),
+      nearbyJobs=(0,t.useMemo)(()=>{
+        return r.Y.map(job=>({...job,distanceKm:position&&job.latitude&&job.longitude?distance(position,job):job.distanceKm})).filter(job=>job.distanceKm<=10).sort((a,b)=>a.distanceKm-b.distanceKm)
+      },[position]),
       k=(0,t.useMemo)(()=>{
         let e;
-        return e=N.query.trim().toLowerCase(),r.Y.filter(n=>{
+        return e=N.query.trim().toLowerCase(),r.Y.map(n=>({...n,distanceKm:position&&n.latitude&&n.longitude?distance(position,n):n.distanceKm})).filter(n=>{
           var a;
           let t=r.u.find(e=>e.id===n.employerId),s=`${n.title} ${n.district} ${n.category} ${t?.name??""} ${n.tags.join(" ")}`.toLowerCase();
-          return(!e||s.includes(e))&&("all"===(a=N.date)||("today"===a?n.date===i:"3days"===a?n.date>i&&n.date<="2026-12-03":n.date<="2026-12-07"))&&function(e,n){
+          return(!e||s.includes(e))&&n.city===selectedCity&&(!selectedAreas.length||selectedAreas.includes(n.district))&&("all"===(a=N.date)||("today"===a?n.date===i:"3days"===a?n.date>i&&n.date<="2026-12-03":n.date<="2026-12-07"))&&function(e,n){
             if(!n.length)return!0;
             let a=Number(e.start.split(":")[0]);
             return n.includes(d[0])&&a>=6&&a<12||n.includes(d[1])&&a>=12&&a<18||n.includes(d[2])&&a>=18&&a<24||n.includes(d[3])&&a<6
           }(n,N.slots)&&(!N.distance||n.distanceKm<=N.distance)&&(!N.categories.length||N.categories.includes(n.category))&&(!N.minRate||n.rate>=N.minRate)&&(!N.instant||n.instant)
         }).sort((e,n)=>"rate"===N.sort?n.rate-e.rate:"newest"===N.sort?n.date.localeCompare(e.date):e.distanceKm-n.distanceKm)
-      },[N]),v=+("all"!==N.date)+ +!!N.slots.length+ +!!N.distance+ +!!N.categories.length+ +!!N.minRate+ +!!N.instant,g=v>0||N.query.trim().length>0,L=r.Y.filter(e=>e.date===i),V=r.Y.filter(e=>e.instant||e.rate>=250),T=r.Y.filter(e=>["emp-1","emp-2","emp-6"].includes(e.employerId)),E=(e,n)=>e.includes(n)?e.filter(e=>e!==n):[...e,n];
+      },[N,selectedCity,selectedAreas,position]),v=+("all"!==N.date)+ +!!N.slots.length+ +!!N.distance+ +!!N.categories.length+ +!!N.minRate+ +!!N.instant,g=v>0||N.query.trim().length>0,L=r.Y.filter(job=>job.city===selectedCity&&(!selectedAreas.length||selectedAreas.includes(job.district))&&job.date===i),V=r.Y.filter(job=>job.city===selectedCity&&(!selectedAreas.length||selectedAreas.includes(job.district))&&(job.instant||job.rate>=250)),T=r.Y.filter(job=>job.city===selectedCity&&(!selectedAreas.length||selectedAreas.includes(job.district))&&["emp-1","emp-2","emp-6"].includes(job.employerId)),E=(e,n)=>e.includes(n)?e.filter(e=>e!==n):[...e,n];
       return(0,n.jsxs)("div",{
         "data-source-location":"src/components/app/screens/jobs-screen.tsx:144:5","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":144,"columnNumber":5,"endLine":492,"endColumn":11,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":144,"column":9}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"144","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"144","data-real-column":"5","data-injected-source":"enter-next",
         className:"flex flex-col pb-2",
@@ -92,9 +126,10 @@ export default e=>{
               })
             ]
           }),
-          (0,n.jsxs)(a.default,{
-            "data-source-location":"src/components/app/screens/jobs-screen.tsx:162:7","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":162,"columnNumber":7,"endLine":169,"endColumn":14,"elementType":"Link","tagName":"link","attributes":[{"name":"href","hasValue":true,"line":163,"column":8},{"name":"className","hasValue":true,"line":164,"column":8}],"hasChildren":true,"parentElement":"div"}',"data-element-type":"Link","data-line-number":"162","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"162","data-real-column":"7","data-injected-source":"enter-next",
-            href:"/me/profile",
+          (0,n.jsxs)("button",{
+            type:"button",
+            onClick:()=>setLocationOpen(!0),
+            "aria-label":"選擇所在縣市與地區",
             className:"mb-3 flex w-fit items-center gap-1.5 rounded-full border border-ink/[0.12] bg-card px-3 py-1.5 text-[11.5px]",
             children:[
               (0,n.jsx)(s.V,{
@@ -102,9 +137,9 @@ export default e=>{
                 size:13,
                 className:"text-ink/65"
               }),
-              e.profile.city,
+              selectedCity,
               " · ",
-              e.profile.areas.join("、"),
+              selectedAreas.join("、")||"選擇地區",
               (0,n.jsx)(s.s,{
                 "data-source-location":"src/components/app/screens/jobs-screen.tsx:168:9","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":168,"columnNumber":9,"endLine":168,"endColumn":64,"elementType":"RiArrowRightSLine","tagName":"riarrowrightsline","attributes":[{"name":"size","hasValue":true,"line":168,"column":27},{"name":"className","hasValue":true,"line":168,"column":37}],"hasChildren":false,"parentElement":"Link"}',"data-element-type":"RiArrowRightSLine","data-line-number":"168","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"168","data-real-column":"9","data-injected-source":"enter-next",
                 size:13,
@@ -289,7 +324,7 @@ export default e=>{
               (0,n.jsx)(x,{
                 "data-source-location":"src/components/app/screens/jobs-screen.tsx:285:11","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":285,"columnNumber":11,"endLine":285,"endColumn":60,"elementType":"SectionTitle","tagName":"sectiontitle","attributes":[{"name":"title","hasValue":true,"line":285,"column":24},{"name":"count","hasValue":true,"line":285,"column":37}],"hasChildren":false,"parentElement":null}',"data-element-type":"SectionTitle","data-line-number":"285","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"285","data-real-column":"11","data-injected-source":"enter-next",
                 title:"附近職缺",
-                count:r.Y.length
+                count:nearbyJobs.length
               }),
               (0,n.jsx)(o.N,{
                 "data-source-location":"src/components/app/screens/jobs-screen.tsx:286:11","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":286,"columnNumber":11,"endLine":317,"endColumn":18,"elementType":"Card","tagName":"card","attributes":[{"name":"className","hasValue":true,"line":286,"column":16}],"hasChildren":true,"parentElement":null}',"data-element-type":"Card","data-line-number":"286","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"286","data-real-column":"11","data-injected-source":"enter-next",
@@ -306,9 +341,19 @@ export default e=>{
                       "data-source-location":"src/components/app/screens/jobs-screen.tsx:289:15","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":289,"columnNumber":15,"endLine":289,"endColumn":91,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":289,"column":19}],"hasChildren":false,"parentElement":"div"}',"data-element-type":"div","data-line-number":"289","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"289","data-real-column":"15","data-injected-source":"enter-next",
                       className:"absolute inset-y-0 left-1/3 w-7 rotate-[9deg] bg-card/60"
                     }),
-                    r.Y.slice(0,3).map((e,t)=>(0,n.jsxs)(a.default,{
+                    position?(0,n.jsxs)("div",{
+                      className:"absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center",
+                      "aria-label":"目前所在位置",
+                      children:[
+                        (0,n.jsx)("span",{className:"size-4 rounded-full border-2 border-card bg-flame shadow-md"}),
+                        (0,n.jsx)("span",{className:"mt-1 rounded-full bg-card/95 px-2 py-0.5 text-[9px] font-medium shadow-sm",children:"你的位置"})
+                      ]
+                    }):null,
+                    nearbyJobs.slice(0,3).map((e,t)=>(0,n.jsxs)(a.default,{
                       "data-source-location":"src/components/app/screens/jobs-screen.tsx:291:17","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":291,"columnNumber":17,"endLine":306,"endColumn":24,"elementType":"Link","tagName":"link","attributes":[{"name":"key","hasValue":true,"line":292,"column":18},{"name":"href","hasValue":true,"line":293,"column":18},{"name":"className","hasValue":true,"line":294,"column":18},{"name":"style","hasValue":true,"line":295,"column":18}],"hasChildren":true,"parentElement":null}',"data-element-type":"Link","data-line-number":"291","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"291","data-real-column":"17","data-injected-source":"enter-next",
-                      href:`/jobs/${e.id}`,
+                      href:`https://www.google.com/maps/dir/?api=1${position?`&origin=${position.latitude},${position.longitude}`:""}&destination=${encodeURIComponent(`${e.city}${e.district}${e.address}`)}&travelmode=walking`,
+                      target:"_blank",
+                      rel:"noopener noreferrer",
                       className:"absolute flex flex-col items-center",
                       style:{left:`${22+24*t}%`,top:`${24+t%2*30}%`},
                       children:[
@@ -335,7 +380,7 @@ export default e=>{
                           "data-source-location":"src/components/app/screens/jobs-screen.tsx:309:17","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":309,"columnNumber":17,"endLine":309,"endColumn":45,"elementType":"RiCompass3Line","tagName":"ricompass3line","attributes":[{"name":"size","hasValue":true,"line":309,"column":32}],"hasChildren":false,"parentElement":"div"}',"data-element-type":"RiCompass3Line","data-line-number":"309","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"309","data-real-column":"17","data-injected-source":"enter-next",
                           size:12
                         }),
-                        "以大安區為中心 · 10 公里內"
+                        position?`距離目前位置 ${nearbyJobs[0]?.distanceKm.toFixed(1)??"—"} 公里 · 10 公里內`:"允許定位以尋找 10 公里內職缺"
                       ]
                     }),
                     (0,n.jsxs)("div",{
@@ -392,10 +437,10 @@ export default e=>{
               }),
               (0,n.jsx)("div",{
                 "data-source-location":"src/components/app/screens/jobs-screen.tsx:337:11","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":337,"columnNumber":11,"endLine":341,"endColumn":17,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":337,"column":15}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"337","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"337","data-real-column":"11","data-injected-source":"enter-next",
-                className:"space-y-3",
-                children:T.map(e=>(0,n.jsx)(c.P,{
-                  "data-source-location":"src/components/app/screens/jobs-screen.tsx:339:15","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":339,"columnNumber":15,"endLine":339,"endColumn":49,"elementType":"JobCard","tagName":"jobcard","attributes":[{"name":"key","hasValue":true,"line":339,"column":23},{"name":"job","hasValue":true,"line":339,"column":36}],"hasChildren":false,"parentElement":null}',"data-element-type":"JobCard","data-line-number":"339","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"339","data-real-column":"15","data-injected-source":"enter-next",
-                  job:e
+                className:"-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 no-scrollbar",
+                children:T.map(e=>(0,n.jsx)("div",{
+                  className:"w-[278px] shrink-0",
+                  children:(0,n.jsx)(c.P,{job:e,compact:!0})
                 },e.id))
               }),
               (0,n.jsxs)(o.N,{
@@ -429,6 +474,36 @@ export default e=>{
                 ]
               })
             ]
+          }),
+          (0,n.jsx)(o.j,{
+            open:locationOpen,
+            onClose:()=>setLocationOpen(!1),
+            title:"選擇工作地區",
+            children:(0,n.jsxs)("div",{
+              className:"space-y-4",
+              children:[
+                (0,n.jsxs)("p",{className:"text-[12px] text-muted-foreground",children:[locationStatus," · 僅在此裝置使用定位"]}),
+                (0,n.jsx)("div",{
+                  className:"flex flex-wrap gap-2",
+                  children:Object.keys(areaOptions).map(city=>(0,n.jsx)("button",{
+                    type:"button",
+                    onClick:()=>{setSelectedCity(city);setSelectedAreas([])},
+                    className:(0,m.f)("rounded-full border px-3 py-1.5 text-[12px]",selectedCity===city?"border-ink bg-lime font-medium":"border-ink/[0.15]"),
+                    children:city
+                  },city))
+                }),
+                (0,n.jsx)("p",{className:"text-[12px] font-medium",children:[selectedCity," · ",(areaOptions[selectedCity]||[]).length," 個行政區"]}),
+                (0,n.jsx)("div",{
+                  className:"flex flex-wrap gap-2",
+                  children:(areaOptions[selectedCity]||[]).map(area=>(0,n.jsx)("button",{
+                    type:"button",
+                    onClick:()=>setSelectedAreas(E(selectedAreas,area)),
+                    className:(0,m.f)("rounded-full border px-3 py-1.5 text-[12px]",selectedAreas.includes(area)?"border-ink bg-lime font-medium":"border-ink/[0.15]"),
+                    children:area
+                  },area))
+                })
+              ]
+            })
           }),
           (0,n.jsx)(o.j,{
             "data-source-location":"src/components/app/screens/jobs-screen.tsx:355:7","data-source-stack":'{"fileName":"src/components/app/screens/jobs-screen.tsx","lineNumber":355,"columnNumber":7,"endLine":491,"endColumn":15,"elementType":"Sheet","tagName":"sheet","attributes":[{"name":"open","hasValue":true,"line":356,"column":8},{"name":"onClose","hasValue":true,"line":357,"column":8},{"name":"title","hasValue":true,"line":358,"column":8},{"name":"footer","hasValue":true,"line":359,"column":8}],"hasChildren":true,"parentElement":"div"}',"data-element-type":"Sheet","data-line-number":"355","data-real-file":"src/components/app/screens/jobs-screen.tsx","data-real-line":"355","data-real-column":"7","data-injected-source":"enter-next",

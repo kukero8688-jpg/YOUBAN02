@@ -12,7 +12,7 @@ export default e=>{
     "JobDetailScreen",
     0,
     function({jobId:e}){
-      let{state:d,toggleSaved:u,saveApplication:p}=(0,r.useDemo)(),b=d.jobs.find(a=>a.id===e)??l.Y.find(a=>a.id===e),[x,N]=(0,t.useState)(!1),[j,h]=(0,t.useState)(!1),[f,C]=(0,t.useState)(1),[y,k]=(0,t.useState)(""),[g,v]=(0,t.useState)(!1),[L,V]=(0,t.useState)(null),[T,E]=(0,t.useState)(!1);
+      let{state:d,toggleSaved:u,saveApplication:p}=(0,r.useDemo)(),b=d.jobs.find(a=>a.id===e)??l.Y.find(a=>a.id===e),[x,N]=(0,t.useState)(!1),[j,h]=(0,t.useState)(!1),[f,C]=(0,t.useState)(1),[y,k]=(0,t.useState)(""),[g,v]=(0,t.useState)(!1),[L,V]=(0,t.useState)(null),[T,E]=(0,t.useState)(!1),[askOther,setAskOther]=(0,t.useState)(!1),[customAsk,setCustomAsk]=(0,t.useState)("");
       if(!b)return(0,a.jsx)("div",{
         "data-source-location":"src/components/app/screens/job-detail-screen.tsx:71:7","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":71,"columnNumber":7,"endLine":77,"endColumn":13,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":71,"column":11}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"71","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"71","data-real-column":"7","data-injected-source":"enter-next",
         className:"pt-10",
@@ -800,11 +800,27 @@ export default e=>{
                   className:"text-[12px] leading-relaxed text-muted-foreground",
                   children:"應徵前可以先問清楚現場狀況。為了保護雙方，聯絡方式會在錄取後才顯示。"
                 }),
-                ["請問現場有提供圍裙嗎？","18:00 前到可以先進店裡等嗎？","請問休息時間會供餐嗎？"].map(e=>(0,a.jsx)("div",{
+                ["請問現場有提供圍裙嗎？","18:00 前到可以先進店裡等嗎？","請問休息時間會供餐嗎？"].map(e=>(0,a.jsx)("button",{
+                  type:"button",
+                  onClick:()=>setAskOther(!1),
                   "data-source-location":"src/components/app/screens/job-detail-screen.tsx:429:13","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":429,"columnNumber":13,"endLine":431,"endColumn":19,"elementType":"div","tagName":"div","attributes":[{"name":"key","hasValue":true,"line":429,"column":17},{"name":"className","hasValue":true,"line":429,"column":32}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"429","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"429","data-real-column":"13","data-injected-source":"enter-next",
-                  className:"rounded-2xl border border-ink/[0.12] px-3.5 py-2.5 text-[12.5px]",
+                  className:"w-full rounded-2xl border border-ink/[0.12] px-3.5 py-2.5 text-left text-[12.5px]",
                   children:e
                 },e)),
+                (0,a.jsx)("button",{
+                  type:"button",
+                  onClick:()=>setAskOther(!0),
+                  className:(0,i.f)("w-full rounded-2xl border px-3.5 py-2.5 text-left text-[12.5px]",askOther?"border-ink bg-lime/50":"border-ink/[0.12]"),
+                  children:"其他"
+                }),
+                askOther?(0,a.jsx)("textarea",{
+                  value:customAsk,
+                  onChange:e=>setCustomAsk(e.target.value),
+                  placeholder:"輸入文字…",
+                  "aria-label":"輸入你想詢問店家的問題",
+                  rows:3,
+                  className:"w-full resize-none rounded-2xl border border-ink/[0.15] bg-card px-3.5 py-3 text-[12.5px] outline-none placeholder:text-ink/35 focus:border-ink/40"
+                }):null,
                 T?(0,a.jsxs)("div",{
                   "data-source-location":"src/components/app/screens/job-detail-screen.tsx:434:13","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":434,"columnNumber":13,"endLine":436,"endColumn":19,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":434,"column":17}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"434","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"434","data-real-column":"13","data-injected-source":"enter-next",
                   className:"flex items-center gap-2 rounded-2xl bg-lime/40 px-3.5 py-3 text-[12px]",
@@ -818,6 +834,7 @@ export default e=>{
                 }):(0,a.jsx)(o.K,{
                   "data-source-location":"src/components/app/screens/job-detail-screen.tsx:438:13","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":438,"columnNumber":13,"endLine":438,"endColumn":84,"elementType":"Button","tagName":"button","attributes":[{"name":"className","hasValue":true,"line":438,"column":20},{"name":"onClick","hasValue":true,"line":438,"column":39}],"hasChildren":true,"parentElement":null}',"data-element-type":"Button","data-line-number":"438","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"438","data-real-column":"13","data-injected-source":"enter-next",
                   className:"w-full",
+                  disabled:askOther&&!customAsk.trim(),
                   onClick:()=>E(!0),
                   children:"送出詢問"
                 })
