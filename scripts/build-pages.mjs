@@ -10,20 +10,6 @@ const basePath = process.env.PAGES_BASE_PATH ?? '/YOUBAN_APP';
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, { recursive: true });
 
-function findRoutes(directory, relativePath = '') {
-  const entries = readdirSync(directory);
-  const routes = entries.includes('index.html') ? [relativePath ? `/${relativePath}` : ''] : [];
-  for (const entry of entries) {
-    const path = join(directory, entry);
-    if (statSync(path).isDirectory()) {
-      routes.push(...findRoutes(path, relativePath ? `${relativePath}/${entry}` : entry));
-    }
-  }
-  return routes.sort((a, b) => b.length - a.length);
-}
-
-const routes = findRoutes(output).filter(Boolean);
-
 function rewrite(directory) {
   for (const entry of readdirSync(directory)) {
     const path = join(directory, entry);
@@ -33,11 +19,14 @@ function rewrite(directory) {
     }
 
     if (!/\.(?:css|html|js|txt)$/.test(entry)) continue;
-    let prefixed = readFileSync(path, 'utf8').replaceAll('/_next/', `${basePath}/_next/`);
-    for (const route of routes) {
-      for (const quote of ['"', "'"]) {
-        prefixed = prefixed.replaceAll(`${quote}${route}`, `${quote}${basePath}${route}`);
-      }
+    let prefixed = readFileSync(path, 'utf8')
+      .replaceAll('/_next/', `${basePath}/_next/`)
+      .replaceAll('/images/', `${basePath}/images/`);
+    if (entry.endsWith('.html')) {
+      prefixed = prefixed.replace(
+        new RegExp(`(href|src)=(["'])\\/(?!\\/|${basePath.slice(1)}\\/)`, 'g'),
+        `$1=$2${basePath}/`,
+      );
     }
     prefixed = prefixed
       .replaceAll('"/favicon.ico"', `"${basePath}/favicon.ico"`)
@@ -51,6 +40,49 @@ function rewrite(directory) {
   }
 }
 
+function configureNextBasePath(directory) {
+  const chunks = join(directory, '_next', 'static', 'chunks');
+  const prefix = JSON.stringify(basePath);
+  let patched = false;
+
+  for (const entry of readdirSync(chunks)) {
+    if (!entry.endsWith('.js')) continue;
+    const path = join(chunks, entry);
+    let content = readFileSync(path, 'utf8');
+    let changes = 0;
+
+    content = content.replace('(0,n.addPathPrefix)(e,"")', () => {
+      changes += 1;
+      return `(0,n.addPathPrefix)(e,${prefix})`;
+    });
+    content = content.replace('(0,n.pathHasPrefix)(e,"")', () => {
+      changes += 1;
+      return `(0,n.pathHasPrefix)(e,${prefix})`;
+    });
+
+    const removeBasePathExport = content.indexOf('Object.defineProperty(r,"removeBasePath"');
+    if (removeBasePathExport >= 0) {
+      const identity = 'function n(e){return e}';
+      const identityStart = content.lastIndexOf(identity, removeBasePathExport);
+      if (identityStart >= 0 && removeBasePathExport - identityStart < 240) {
+        content = content.slice(0, identityStart)
+          + `function n(e){let t=${prefix};return e===t||e.startsWith(t+"/")?e.slice(t.length)||"/":e}`
+          + content.slice(identityStart + identity.length);
+        changes += 1;
+      }
+    }
+
+    if (changes) {
+      if (changes !== 3) throw new Error(`Unexpected Next.js base path helpers in ${entry}: ${changes}.`);
+      writeFileSync(path, content);
+      patched = true;
+    }
+  }
+
+  if (!patched) throw new Error('Could not locate Next.js base path helpers in the static build.');
+}
+
 mkdirSync(output, { recursive: true });
 rewrite(output);
+configureNextBasePath(output);
 console.log(`Prepared GitHub Pages site at ${output}${basePath}/`);
