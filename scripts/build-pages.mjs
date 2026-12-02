@@ -11,6 +11,45 @@ const cacheKey = process.env.PAGES_CACHE_KEY ?? process.env.GITHUB_SHA ?? 'local
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, { recursive: true });
 
+function updateStaticNavigation(html) {
+  const navPattern = /<nav\b[^>]*aria-label="主要導覽"[^>]*>[\s\S]*?<\/nav>/;
+  return html.replace(navPattern, (markup) => {
+    const links = [...markup.matchAll(/<a\b([^>]*)>/g)];
+    const selectedIndex = links.findIndex(([, attributes]) => attributes.includes('aria-current="page"'));
+    if (selectedIndex < 0) return markup;
+
+    const activeIndex = selectedIndex > 2 ? selectedIndex - 1 : selectedIndex;
+    let updated = markup
+      .replace(/<nav\b([^>]*)>/, (_, attributes) => {
+        const navAttributes = attributes
+          .replace(/\sclass="[^"]*"/, '')
+          .replace(/\sdata-compact="[^"]*"/, '')
+          .replace(/\sdata-has-active="[^"]*"/, '');
+        return `<nav${navAttributes} class="nav-dock" data-compact="false" data-has-active="true">`;
+      })
+      .replace(/<ul\b([^>]*)>/, (_, attributes) => {
+        const listAttributes = attributes.replace(/\sclass="[^"]*"/, '').replace(/\sstyle="[^"]*"/, '');
+        return `<ul${listAttributes} class="nav-dock-list" style="--nav-active-index:${activeIndex}">`;
+      })
+      .replace(/<span\b(?=[^>]*class="absolute -bottom-0\.5 h-1 w-1 rounded-full bg-lime")[^>]*><\/span>/g, '')
+      .replace(/<span\b(?=[^>]*class="absolute -right-2 -top-1 size-1\.5 rounded-full bg-flame")[^>]*><\/span>/g, '<span class="nav-dock-notification"></span>');
+
+    let linkIndex = -1;
+    updated = updated.replace(/<a\b([^>]*)>/g, (tag, attributes) => {
+      linkIndex += 1;
+      if (linkIndex === 2) return tag;
+
+      const isActive = attributes.includes('aria-current="page"');
+      const nextAttributes = attributes
+        .replace(/\sclass="([^"]*)"/, (_, classes) => ` class="${classes} nav-dock-item"`)
+        .replace(/\sdata-active="[^"]*"/, '');
+      return `<a${nextAttributes} data-active="${isActive}">`;
+    });
+
+    return `${updated}<script>(()=>{const dock=document.querySelector('nav.nav-dock');const scroller=document.getElementById('main');if(!dock||!scroller)return;let previous=scroller.scrollTop;scroller.addEventListener('scroll',()=>{const current=scroller.scrollTop;const delta=current-previous;if(current<=4){dock.dataset.compact='false';previous=current}else if(Math.abs(delta)>=4){dock.dataset.compact=delta>0?'true':'false';previous=current}},{passive:true})})();</script>`;
+  });
+}
+
 function rewrite(directory) {
   for (const entry of readdirSync(directory)) {
     const path = join(directory, entry);
@@ -41,7 +80,7 @@ function rewrite(directory) {
       .replaceAll('src="/"', `src="${basePath}/"`)
       .replaceAll("src='/'", `src='${basePath}/'`)
       .replace(new RegExp(`url\\((\\/)(?!\\/|${basePath.slice(1)}\\/)`, 'g'), `url(${basePath}$1`);
-    writeFileSync(path, prefixed);
+    writeFileSync(path, entry.endsWith('.html') ? updateStaticNavigation(prefixed) : prefixed);
   }
 }
 
