@@ -90,4 +90,19 @@ function configureNextBasePath(directory) {
 mkdirSync(output, { recursive: true });
 rewrite(output);
 configureNextBasePath(output);
+const jobsUrl = `${basePath}/jobs/`;
+writeFileSync(join(output, 'index.html'), `<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0;url=${jobsUrl}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>有班</title>
+  </head>
+  <body>
+    <script>location.replace(${JSON.stringify(jobsUrl)});</script>
+    <a href="${jobsUrl}">進入找班</a>
+  </body>
+</html>
+`);
 console.log(`Prepared GitHub Pages site at ${output}${basePath}/`);
