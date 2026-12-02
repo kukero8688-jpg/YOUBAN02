@@ -12,7 +12,7 @@ export default e=>{
     "JobDetailScreen",
     0,
     function({jobId:e}){
-      let{state:d,toggleSaved:u,saveApplication:p}=(0,r.useDemo)(),b=d.jobs.find(a=>a.id===e)??l.Y.find(a=>a.id===e),[x,N]=(0,t.useState)(!1),[j,h]=(0,t.useState)(!1),[f,C]=(0,t.useState)(1),[y,k]=(0,t.useState)(""),[g,v]=(0,t.useState)(!1),[L,V]=(0,t.useState)(null),[T,E]=(0,t.useState)(!1),[askOther,setAskOther]=(0,t.useState)(!1),[customAsk,setCustomAsk]=(0,t.useState)("");
+      let{state:d,toggleSaved:u,saveApplication:p}=(0,r.useDemo)(),b=d.jobs.find(a=>a.id===e)??l.Y.find(a=>a.id===e),[x,N]=(0,t.useState)(!1),[j,h]=(0,t.useState)(!1),[f,C]=(0,t.useState)(1),[y,k]=(0,t.useState)(""),[g,v]=(0,t.useState)(!1),[L,V]=(0,t.useState)(null),[T,E]=(0,t.useState)(!1),[askOther,setAskOther]=(0,t.useState)(!1),[customAsk,setCustomAsk]=(0,t.useState)(""),[shareMessage,setShareMessage]=(0,t.useState)("");
       if(!b)return(0,a.jsx)("div",{
         "data-source-location":"src/components/app/screens/job-detail-screen.tsx:71:7","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":71,"columnNumber":7,"endLine":77,"endColumn":13,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":71,"column":11}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"71","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"71","data-real-column":"7","data-injected-source":"enter-next",
         className:"pt-10",
@@ -49,22 +49,54 @@ export default e=>{
             title:"職缺詳情",
             back:"/jobs",
             eyebrow:b.category,
-            right:(0,a.jsx)("button",{
+            right:(0,a.jsxs)("div",{className:"flex items-center gap-1",children:[(0,a.jsx)("button",{
               "data-source-location":"src/components/app/screens/job-detail-screen.tsx:108:11","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":108,"columnNumber":11,"endLine":116,"endColumn":20,"elementType":"button","tagName":"button","attributes":[{"name":"type","hasValue":true,"line":109,"column":12},{"name":"onClick","hasValue":true,"line":110,"column":12},{"name":"aria-pressed","hasValue":true,"line":111,"column":12},{"name":"aria-label","hasValue":true,"line":112,"column":12},{"name":"className","hasValue":true,"line":113,"column":12}],"hasChildren":true,"parentElement":null}',"data-element-type":"button","data-line-number":"108","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"108","data-real-column":"11","data-injected-source":"enter-next",
               type:"button",
               onClick:()=>u(b.id),
               "aria-pressed":z,
               "aria-label":z?"取消收藏":"收藏職缺",
-              className:"flex size-9 items-center justify-center rounded-full border border-ink/[0.12] bg-card",
+              className:"flex size-9 items-center justify-center text-ink",
               children:z?(0,a.jsx)(s.K,{
                 "data-source-location":"src/components/app/screens/job-detail-screen.tsx:115:22","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":115,"columnNumber":22,"endLine":115,"endColumn":50,"elementType":"RiBookmarkFill","tagName":"ribookmarkfill","attributes":[{"name":"size","hasValue":true,"line":115,"column":37}],"hasChildren":false,"parentElement":null}',"data-element-type":"RiBookmarkFill","data-line-number":"115","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"115","data-real-column":"22","data-injected-source":"enter-next",
-                size:16
+                size:18
               }):(0,a.jsx)(s.i,{
                 "data-source-location":"src/components/app/screens/job-detail-screen.tsx:115:53","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":115,"columnNumber":53,"endLine":115,"endColumn":81,"elementType":"RiBookmarkLine","tagName":"ribookmarkline","attributes":[{"name":"size","hasValue":true,"line":115,"column":68}],"hasChildren":false,"parentElement":null}',"data-element-type":"RiBookmarkLine","data-line-number":"115","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"115","data-real-column":"53","data-injected-source":"enter-next",
-                size:16
+                size:18
               })
-            })
+            }),(0,a.jsx)("button",{
+              type:"button",
+              "aria-label":"分享職缺",
+              className:"flex size-9 items-center justify-center text-ink",
+              onClick:async()=>{
+                let url=window.location.href;
+                setShareMessage("");
+                try{
+                  if(navigator.share){
+                    await navigator.share({title:b.title,text:`${b.title}｜有班職缺`,url});
+                  }else if(navigator.clipboard?.writeText){
+                    await navigator.clipboard.writeText(url);
+                    setShareMessage("職缺連結已複製");
+                  }else{
+                    setShareMessage("此瀏覽器不支援分享，請複製網址列連結。");
+                  }
+                }catch(error){
+                  if(error?.name!=="AbortError"){
+                    console.error("Could not share job",error);
+                    setShareMessage("分享失敗，請複製網址列連結。");
+                  }
+                }
+              },
+              children:(0,a.jsxs)("svg",{
+                viewBox:"0 0 24 24",
+                fill:"currentColor",
+                width:"18",
+                height:"18",
+                "aria-hidden":!0,
+                children:(0,a.jsx)("path",{d:"M13 14H11C7.54202 14 4.53953 15.9502 3.03239 18.8107C3.01093 18.5433 3 18.2729 3 18C3 12.4772 7.47715 8 13 8V3L23 11L13 19V14Z"})
+              })
+            })]})
           }),
+          shareMessage&&(0,a.jsx)("p",{className:"mb-2 text-right text-[11px] text-muted-foreground",role:"status",children:shareMessage}),
           /^job-[1-8]$/.test(b.id) ? (0,a.jsxs)("figure",{
             className:"job-detail-photo",
             children:[
@@ -75,7 +107,6 @@ export default e=>{
                 height:382,
                 decoding:"async"
               }),
-              (0,a.jsx)("figcaption",{children:"情境示意"})
             ]
           }) : null,
           (0,a.jsxs)(o.N,{
@@ -262,10 +293,16 @@ export default e=>{
                 "data-source-location":"src/components/app/screens/job-detail-screen.tsx:186:9","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":186,"columnNumber":9,"endLine":186,"endColumn":28,"elementType":"Label","tagName":"label","attributes":[],"hasChildren":true,"parentElement":"section"}',"data-element-type":"Label","data-line-number":"186","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"186","data-real-column":"9","data-injected-source":"enter-next",
                 children:"工作內容"
               }),
-              (0,a.jsx)("p",{
-                "data-source-location":"src/components/app/screens/job-detail-screen.tsx:187:9","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":187,"columnNumber":9,"endLine":187,"endColumn":90,"elementType":"p","tagName":"p","attributes":[{"name":"className","hasValue":true,"line":187,"column":11}],"hasChildren":true,"parentElement":"section"}',"data-element-type":"p","data-line-number":"187","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"187","data-real-column":"9","data-injected-source":"enter-next",
-                className:"mt-2 text-[13px] leading-relaxed text-ink/75",
-                children:b.description
+              (0,a.jsxs)("ul",{
+                "data-source-location":"src/components/app/screens/job-detail-screen.tsx:187:9","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":187,"columnNumber":9,"endLine":187,"endColumn":90,"elementType":"ul","tagName":"ul","attributes":[{"name":"className","hasValue":true,"line":187,"column":11}],"hasChildren":true,"parentElement":"section"}',"data-element-type":"ul","data-line-number":"187","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"187","data-real-column":"9","data-injected-source":"enter-next",
+                className:"mt-2 space-y-1.5 text-[13px] leading-relaxed text-ink/75",
+                children:b.description.split("。").filter(Boolean).map((e,n)=>(0,a.jsxs)("li",{
+                  className:"flex gap-2",
+                  children:[
+                    (0,a.jsx)("span",{className:"shrink-0 text-ink/45","aria-hidden":!0,children:"•"}),
+                    (0,a.jsx)("span",{children:e+"。"})
+                  ]
+                },n))
               }),
               (0,a.jsx)("div",{
                 "data-source-location":"src/components/app/screens/job-detail-screen.tsx:188:9","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":188,"columnNumber":9,"endLine":195,"endColumn":15,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":188,"column":13}],"hasChildren":true,"parentElement":"section"}',"data-element-type":"div","data-line-number":"188","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"188","data-real-column":"9","data-injected-source":"enter-next",
@@ -800,16 +837,15 @@ export default e=>{
                   className:"text-[12px] leading-relaxed text-muted-foreground",
                   children:"應徵前可以先問清楚現場狀況。為了保護雙方，聯絡方式會在錄取後才顯示。"
                 }),
-                ["請問現場有提供圍裙嗎？","18:00 前到可以先進店裡等嗎？","請問休息時間會供餐嗎？"].map(e=>(0,a.jsx)("button",{
-                  type:"button",
-                  onClick:()=>setAskOther(!1),
+                ["請問現場有提供圍裙嗎？","18:00 前到可以先進店裡等嗎？","請問休息時間會供餐嗎？"].map(e=>(0,a.jsx)("div",{
                   "data-source-location":"src/components/app/screens/job-detail-screen.tsx:429:13","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":429,"columnNumber":13,"endLine":431,"endColumn":19,"elementType":"div","tagName":"div","attributes":[{"name":"key","hasValue":true,"line":429,"column":17},{"name":"className","hasValue":true,"line":429,"column":32}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"429","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"429","data-real-column":"13","data-injected-source":"enter-next",
-                  className:"w-full rounded-2xl border border-ink/[0.12] px-3.5 py-2.5 text-left text-[12.5px]",
+                  className:"rounded-2xl border border-ink/[0.12] px-3.5 py-2.5 text-[12.5px]",
                   children:e
                 },e)),
                 (0,a.jsx)("button",{
                   type:"button",
-                  onClick:()=>setAskOther(!0),
+                  onClick:()=>setAskOther(!askOther),
+                  "aria-pressed":askOther,
                   className:(0,i.f)("w-full rounded-2xl border px-3.5 py-2.5 text-left text-[12.5px]",askOther?"border-ink bg-lime/50":"border-ink/[0.12]"),
                   children:"其他"
                 }),
@@ -819,7 +855,7 @@ export default e=>{
                   placeholder:"輸入文字…",
                   "aria-label":"輸入你想詢問店家的問題",
                   rows:3,
-                  className:"w-full resize-none rounded-2xl border border-ink/[0.15] bg-card px-3.5 py-3 text-[12.5px] outline-none placeholder:text-ink/35 focus:border-ink/40"
+                  className:"mt-1.5 w-full resize-none rounded-2xl border border-ink/[0.15] bg-card px-3 py-2.5 text-[12.5px] outline-none placeholder:text-ink/[0.35]"
                 }):null,
                 T?(0,a.jsxs)("div",{
                   "data-source-location":"src/components/app/screens/job-detail-screen.tsx:434:13","data-source-stack":'{"fileName":"src/components/app/screens/job-detail-screen.tsx","lineNumber":434,"columnNumber":13,"endLine":436,"endColumn":19,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":434,"column":17}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"434","data-real-file":"src/components/app/screens/job-detail-screen.tsx","data-real-line":"434","data-real-column":"13","data-injected-source":"enter-next",

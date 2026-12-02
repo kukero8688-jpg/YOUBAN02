@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const project = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const source = join(project, 'dist');
 const output = join(project, 'dist-pages');
-const basePath = '/YOUBAN_APP';
+const basePath = process.env.PAGES_BASE_PATH ?? '/YOUBAN_APP';
 
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, { recursive: true });
@@ -40,13 +40,13 @@ function rewrite(directory) {
       }
     }
     prefixed = prefixed
-      .replaceAll('"/favicon.ico"', `"/YOUBAN_APP/favicon.ico"`)
-      .replaceAll("'/favicon.ico'", `'/YOUBAN_APP/favicon.ico'`)
+      .replaceAll('"/favicon.ico"', `"${basePath}/favicon.ico"`)
+      .replaceAll("'/favicon.ico'", `'${basePath}/favicon.ico'`)
       .replaceAll('href="/"', `href="${basePath}/"`)
       .replaceAll("href='/'", `href='${basePath}/'`)
       .replaceAll('src="/"', `src="${basePath}/"`)
       .replaceAll("src='/'", `src='${basePath}/'`)
-      .replace(/url\((\/)(?!\/|YOUBAN_APP\/)/g, `url(${basePath}$1`);
+      .replace(new RegExp(`url\\((\\/)(?!\\/|${basePath.slice(1)}\\/)`, 'g'), `url(${basePath}$1`);
     writeFileSync(path, prefixed);
   }
 }

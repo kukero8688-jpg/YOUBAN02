@@ -1,7 +1,7 @@
 // Compiled module from src/components/app/screens/me-screen.tsx.
 export default e=>{
   "use strict";
-  var a=e.i(50629),n=e.i(83331),t=e.i(25778),s=e.i(12694),l=e.i(53864),r=e.i(20013);
+  var a=e.i(50629),n=e.i(83331),t=e.i(25778),s=e.i(12694),l=e.i(53864),r=e.i(20013),o=e.i(40635);
   let c=[
     {slug:"wallet",label:"錢包",hint:"待確認、可提領與提領紀錄",icon:t.n},
     {slug:"trust",label:"信任檔案",hint:"完成班次、準時率與技能徽章",icon:t.z},
@@ -15,7 +15,7 @@ export default e=>{
     "MeScreen",
     0,
     function(){
-      let{state:e}=(0,s.useDemo)(),m=e.shifts.find(e=>"upcoming"===e.status||"future"===e.status);
+      let{state:e,updateProfile:u}=(0,s.useDemo)(),m=e.shifts.find(e=>"upcoming"===e.status||"future"===e.status),[avatarError,setAvatarError]=(0,o.useState)(""),[avatarEditing,setAvatarEditing]=(0,o.useState)(!1),[photoConsent,setPhotoConsent]=(0,o.useState)(!1),avatarInput=(0,o.useRef)(null);
       return(0,a.jsxs)("div",{
         "data-source-location":"src/components/app/screens/me-screen.tsx:39:5","data-source-stack":'{"fileName":"src/components/app/screens/me-screen.tsx","lineNumber":39,"columnNumber":5,"endLine":181,"endColumn":11,"elementType":"div","tagName":"div","attributes":[{"name":"className","hasValue":true,"line":39,"column":9}],"hasChildren":true,"parentElement":null}',"data-element-type":"div","data-line-number":"39","data-real-file":"src/components/app/screens/me-screen.tsx","data-real-line":"39","data-real-column":"5","data-injected-source":"enter-next",
         className:"pb-2",
@@ -43,10 +43,57 @@ export default e=>{
                   })
                 ]
               }),
-              (0,a.jsx)("span",{
-                "data-source-location":"src/components/app/screens/me-screen.tsx:46:9","data-source-stack":'{"fileName":"src/components/app/screens/me-screen.tsx","lineNumber":46,"columnNumber":9,"endLine":48,"endColumn":16,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":46,"column":14}],"hasChildren":true,"parentElement":"header"}',"data-element-type":"span","data-line-number":"46","data-real-file":"src/components/app/screens/me-screen.tsx","data-real-line":"46","data-real-column":"9","data-injected-source":"enter-next",
-                className:"flex size-11 items-center justify-center rounded-full bg-ink text-[15px] font-bold text-lime",
-                children:e.profile.name.slice(-1)
+              (0,a.jsxs)("div",{
+                className:"flex flex-col items-end",
+                children:[
+                  (0,a.jsxs)("div",{
+                    className:"relative size-11 shrink-0",
+                    children:[
+                      (0,a.jsx)("input",{
+                        ref:avatarInput,
+                        type:"file",
+                        accept:"image/*",
+                        "aria-label":"選擇頭像照片",
+                        className:"sr-only",
+                        onChange:async e=>{
+                          let file=e.target.files?.[0];
+                          e.target.value="";
+                          if(!file)return;
+                          if(!file.type.startsWith("image/")){
+                            setAvatarError("請選擇圖片檔案。");
+                            return;
+                          }
+                          let bitmap;
+                          try{
+                            bitmap=await createImageBitmap(file);
+                            let canvas=document.createElement("canvas"),scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height));
+                            canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+                            canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+                            let context=canvas.getContext("2d");
+                            if(!context)throw Error("Canvas 2D context is unavailable");
+                            context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+                            u({avatar:canvas.toDataURL("image/jpeg",.82)});
+                            setAvatarError("");
+                          }catch(error){
+                            console.error("Could not process profile avatar",error);
+                            setAvatarError("照片無法讀取，請選擇其他圖片。");
+                          }finally{
+                            bitmap?.close();
+                          }
+                        }
+                      }),
+                      (0,a.jsx)("button",{
+                        type:"button",
+                        "aria-label":"編輯大頭貼",
+                        className:"block size-11 overflow-hidden rounded-full p-0",
+                        onClick:()=>setAvatarEditing(!0),
+                        children:e.profile.avatar
+                          ? (0,a.jsx)("img",{src:e.profile.avatar,alt:"",className:"size-11 rounded-full object-cover"})
+                          : (0,a.jsx)("span",{className:"flex size-11 items-center justify-center rounded-full bg-ink text-[15px] font-bold text-lime",children:e.profile.name.trim().slice(0,1)})
+                      })
+                    ]
+                  })
+                ]
               })
             ]
           }),
@@ -421,6 +468,90 @@ export default e=>{
                 size:12
               }),
               " 提領與加保為示範流程，不會送出真實資料"
+            ]
+          }),
+          avatarEditing&&(0,a.jsxs)("div",{
+            className:"fixed inset-0 z-[100] flex items-center justify-center bg-ink/55 px-5 backdrop-blur-xl",
+            children:[
+              (0,a.jsx)("button",{
+                type:"button",
+                className:"absolute inset-0",
+                "aria-label":"關閉頭像編輯",
+                onClick:()=>{
+                  setAvatarEditing(!1);
+                  setPhotoConsent(!1);
+                }
+              }),
+              (0,a.jsxs)("div",{
+                role:"dialog",
+                "aria-modal":"true",
+                "aria-label":"編輯個人頭像",
+                className:"relative z-10 flex flex-col items-center",
+                children:[
+                  (0,a.jsxs)("div",{
+                    className:"relative size-[68vw] max-h-[500px] max-w-[500px] rounded-full bg-white shadow-2xl",
+                    children:[
+                      e.profile.avatar
+                        ? (0,a.jsx)("img",{src:e.profile.avatar,alt:`${e.profile.name}大頭貼`,className:"size-full rounded-full object-cover"})
+                        : (0,a.jsx)("span",{className:"flex size-full items-center justify-center rounded-full text-[64px] font-bold text-ink",children:e.profile.name.trim().slice(0,1)}),
+                      (0,a.jsx)("button",{
+                        type:"button",
+                        "aria-label":"編輯並選擇照片",
+                        className:"absolute -bottom-1 -right-1 flex size-16 items-center justify-center rounded-full bg-ink text-white shadow-xl md:size-20",
+                        onClick:()=>setPhotoConsent(!0),
+                        children:(0,a.jsxs)("svg",{
+                          viewBox:"0 0 24 24",
+                          fill:"none",
+                          stroke:"currentColor",
+                          strokeWidth:"2",
+                          strokeLinecap:"round",
+                          strokeLinejoin:"round",
+                          className:"size-7 md:size-8",
+                          "aria-hidden":!0,
+                          children:[
+                            (0,a.jsx)("path",{d:"M12 20h9",key:0}),
+                            (0,a.jsx)("path",{d:"M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z",key:1})
+                          ]
+                        })
+                      })
+                    ]
+                  }),
+                  avatarError&&(0,a.jsx)("p",{className:"mt-4 text-center text-sm text-white",role:"alert",children:avatarError})
+                ]
+              }),
+              photoConsent&&(0,a.jsx)("div",{
+                className:"fixed inset-0 z-[110] flex items-center justify-center bg-ink/30 px-5 backdrop-blur-sm",
+                children:(0,a.jsxs)("div",{
+                  role:"dialog",
+                  "aria-modal":"true",
+                  "aria-label":"照片存取說明",
+                  className:"w-full max-w-sm rounded-3xl bg-card p-5 text-ink shadow-2xl",
+                  children:[
+                    (0,a.jsx)("h2",{className:"text-lg font-bold",children:"選擇個人頭像照片"}),
+                    (0,a.jsx)("p",{className:"mt-2 text-sm leading-relaxed text-ink/65",children:"有班只會處理你在系統相簿中選取的照片來更新頭像，不會瀏覽其他相片。繼續後將開啟手機的照片選擇器。"}),
+                    (0,a.jsxs)("div",{
+                      className:"mt-5 grid grid-cols-2 gap-2",
+                      children:[
+                        (0,a.jsx)("button",{
+                          type:"button",
+                          className:"rounded-full border border-ink/15 px-3 py-2.5 text-sm font-medium",
+                          onClick:()=>setPhotoConsent(!1),
+                          children:"取消"
+                        }),
+                        (0,a.jsx)("button",{
+                          type:"button",
+                          className:"rounded-full bg-ink px-3 py-2.5 text-sm font-semibold text-lime",
+                          onClick:()=>{
+                            setPhotoConsent(!1);
+                            avatarInput.current?.click();
+                          },
+                          children:"允許並開啟相簿"
+                        })
+                      ]
+                    })
+                  ]
+                })
+              })
             ]
           })
         ]

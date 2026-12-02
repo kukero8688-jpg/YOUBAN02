@@ -1,7 +1,7 @@
 // Compiled module from src/components/app/job-card.tsx.
 export default e=>{
   "use strict";
-  var a=e.i(50629),t=e.i(83331),n=e.i(25778),l=e.i(12694),s=e.i(53864),r=e.i(20013);
+  var a=e.i(50629),t=e.i(83331),n=e.i(25778),s=e.i(53864),r=e.i(20013);
   function c(e){
     let a=e=>{
       let[a,t]=e.split(":").map(Number);
@@ -13,7 +13,7 @@ export default e=>{
     "P",
     0,
     function({job:e,compact:m=!1}){
-      let{state:p,toggleSaved:i}=(0,l.useDemo)(),o=p.savedJobIds.includes(e.id),d=s.u.find(a=>a.id===e.employerId),u=c(e);
+      let d=s.u.find(a=>a.id===e.employerId),u=c(e);
       return(0,a.jsxs)(r.N,{
         "data-source-location":"src/components/app/job-card.tsx:34:5","data-source-stack":'{"fileName":"src/components/app/job-card.tsx","lineNumber":34,"columnNumber":5,"endLine":95,"endColumn":12,"elementType":"Card","tagName":"card","attributes":[{"name":"className","hasValue":true,"line":34,"column":10}],"hasChildren":true,"parentElement":null}',"data-element-type":"Card","data-line-number":"34","data-real-file":"src/components/app/job-card.tsx","data-real-line":"34","data-real-column":"5","data-injected-source":"enter-next",
         className:"group relative overflow-hidden transition hover:border-ink/25",
@@ -35,7 +35,6 @@ export default e=>{
                     loading:"lazy",
                     decoding:"async"
                   }),
-                  (0,a.jsx)("figcaption",{children:"情境示意"})
                 ]
               }):null,
               (0,a.jsxs)("div",{
@@ -86,7 +85,7 @@ export default e=>{
               }),
               (0,a.jsx)("h3",{
                 "data-source-location":"src/components/app/job-card.tsx:53:9","data-source-stack":'{"fileName":"src/components/app/job-card.tsx","lineNumber":53,"columnNumber":9,"endLine":53,"endColumn":90,"elementType":"h3","tagName":"h3","attributes":[{"name":"className","hasValue":true,"line":53,"column":12}],"hasChildren":true,"parentElement":"Link"}',"data-element-type":"h3","data-line-number":"53","data-real-file":"src/components/app/job-card.tsx","data-real-line":"53","data-real-column":"9","data-injected-source":"enter-next",
-                className:"mt-1.5 pr-8 text-[15.5px] font-bold leading-snug",
+                className:"mt-1.5 text-[15.5px] font-bold leading-snug",
                 children:e.title
               }),
               (0,a.jsxs)("div",{
@@ -165,22 +164,6 @@ export default e=>{
               })
             ]
           }),
-          (0,a.jsx)("button",{
-            "data-source-location":"src/components/app/job-card.tsx:86:7","data-source-stack":'{"fileName":"src/components/app/job-card.tsx","lineNumber":86,"columnNumber":7,"endLine":94,"endColumn":16,"elementType":"button","tagName":"button","attributes":[{"name":"type","hasValue":true,"line":87,"column":8},{"name":"onClick","hasValue":true,"line":88,"column":8},{"name":"aria-label","hasValue":true,"line":89,"column":8},{"name":"aria-pressed","hasValue":true,"line":90,"column":8},{"name":"className","hasValue":true,"line":91,"column":8}],"hasChildren":true,"parentElement":"Card"}',"data-element-type":"button","data-line-number":"86","data-real-file":"src/components/app/job-card.tsx","data-real-line":"86","data-real-column":"7","data-injected-source":"enter-next",
-            type:"button",
-            onClick:()=>i(e.id),
-            "aria-label":o?`取消收藏 ${e.title}`:`收藏 ${e.title}`,
-            "aria-pressed":o,
-            className:"absolute right-3 top-11 flex size-8 items-center justify-center rounded-full border border-ink/10 bg-card text-ink/60 transition hover:text-ink",
-            children:o?(0,a.jsx)(n.K,{
-              "data-source-location":"src/components/app/job-card.tsx:93:18","data-source-stack":'{"fileName":"src/components/app/job-card.tsx","lineNumber":93,"columnNumber":18,"endLine":93,"endColumn":67,"elementType":"RiBookmarkFill","tagName":"ribookmarkfill","attributes":[{"name":"size","hasValue":true,"line":93,"column":33},{"name":"className","hasValue":true,"line":93,"column":43}],"hasChildren":false,"parentElement":null}',"data-element-type":"RiBookmarkFill","data-line-number":"93","data-real-file":"src/components/app/job-card.tsx","data-real-line":"93","data-real-column":"18","data-injected-source":"enter-next",
-              size:15,
-              className:"text-ink"
-            }):(0,a.jsx)(n.i,{
-              "data-source-location":"src/components/app/job-card.tsx:93:70","data-source-stack":'{"fileName":"src/components/app/job-card.tsx","lineNumber":93,"columnNumber":70,"endLine":93,"endColumn":98,"elementType":"RiBookmarkLine","tagName":"ribookmarkline","attributes":[{"name":"size","hasValue":true,"line":93,"column":85}],"hasChildren":false,"parentElement":null}',"data-element-type":"RiBookmarkLine","data-line-number":"93","data-real-file":"src/components/app/job-card.tsx","data-real-line":"93","data-real-column":"70","data-injected-source":"enter-next",
-              size:15
-            })
-          })
         ]
       })
     },

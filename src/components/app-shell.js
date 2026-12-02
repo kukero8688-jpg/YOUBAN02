@@ -1,7 +1,7 @@
 // Compiled module from src/components/app/app-shell.tsx.
 export default e=>{
   "use strict";
-  var a=e.i(50629),n=e.i(83331),t=e.i(96364),s=e.i(25778),l=e.i(47221),r=e.i(12694),c=e.i(20013);
+  var a=e.i(50629),n=e.i(83331),t=e.i(96364),s=e.i(25778),l=e.i(47221),r=e.i(12694),c=e.i(20013),h=e.i(40635);
   let i=[
     {href:"/jobs",label:"找班",icon:s.Z},
     {href:"/invites",label:"邀請",icon:s.d},
@@ -41,14 +41,35 @@ export default e=>{
     })
   }
   function p(){
-    let e=(0,t.usePathname)(),{state:s}=(0,r.useDemo)(),c=s.threads.reduce((e,a)=>e+a.unread,0),m=s.invites.filter(e=>"pending"===e.status).length;
+    let e=(0,t.usePathname)(),{state:s}=(0,r.useDemo)(),c=s.threads.reduce((e,a)=>e+a.unread,0),m=s.invites.filter(e=>"pending"===e.status).length,[compact,setCompact]=(0,h.useState)(!1),activeIndex=i.findIndex(t=>!t.center&&(e===t.href||e.startsWith(`${t.href}/`)));
+    (0,h.useEffect)(()=>{
+      setCompact(!1);
+      let nav=document.getElementById("main");
+      if(!nav)return;
+      let previous=nav.scrollTop;
+      function update(){
+        let current=nav.scrollTop,delta=current-previous;
+        if(current<=4){
+          setCompact(!1);
+          previous=current;
+        }else if(Math.abs(delta)>=4){
+          setCompact(delta>0);
+          previous=current;
+        }
+      }
+      nav.addEventListener("scroll",update,{passive:!0});
+      return()=>nav.removeEventListener("scroll",update);
+    },[e]);
     return(0,a.jsx)("nav",{
       "data-source-location":"src/components/app/app-shell.tsx:52:5","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":52,"columnNumber":5,"endLine":106,"endColumn":11,"elementType":"nav","tagName":"nav","attributes":[{"name":"aria-label","hasValue":true,"line":53,"column":6},{"name":"className","hasValue":true,"line":54,"column":6}],"hasChildren":true,"parentElement":null}',"data-element-type":"nav","data-line-number":"52","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"52","data-real-column":"5","data-injected-source":"enter-next",
       "aria-label":"主要導覽",
-      className:"relative z-30 shrink-0 border-t border-ink/10 bg-card/95 px-3 pb-2 pt-2 backdrop-blur",
+      className:"nav-dock",
+      "data-compact":compact?"true":"false",
+      "data-has-active":activeIndex>=0?"true":"false",
       children:(0,a.jsx)("ul",{
         "data-source-location":"src/components/app/app-shell.tsx:56:7","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":56,"columnNumber":7,"endLine":105,"endColumn":12,"elementType":"ul","tagName":"ul","attributes":[{"name":"className","hasValue":true,"line":56,"column":10}],"hasChildren":true,"parentElement":"nav"}',"data-element-type":"ul","data-line-number":"56","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"56","data-real-column":"7","data-injected-source":"enter-next",
-        className:"flex items-end justify-between",
+        className:"nav-dock-list",
+        style:activeIndex>=0?{"--nav-active-index":activeIndex}:void 0,
         children:i.map(t=>{
           let s,r=e===t.href||e.startsWith(`${t.href}/`),i=t.icon;
           return t.center?(0,a.jsx)("li",{
@@ -81,7 +102,8 @@ export default e=>{
               "data-source-location":"src/components/app/app-shell.tsx:85:15","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":85,"columnNumber":15,"endLine":101,"endColumn":22,"elementType":"Link","tagName":"link","attributes":[{"name":"href","hasValue":true,"line":86,"column":16},{"name":"aria-current","hasValue":true,"line":87,"column":16},{"name":"className","hasValue":true,"line":88,"column":16}],"hasChildren":true,"parentElement":"li"}',"data-element-type":"Link","data-line-number":"85","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"85","data-real-column":"15","data-injected-source":"enter-next",
               href:t.href,
               "aria-current":r?"page":void 0,
-              className:(0,l.f)("relative flex w-[56px] flex-col items-center gap-1 rounded-2xl py-1 transition",r?"text-ink":"text-muted-foreground"),
+              className:(0,l.f)("nav-dock-item",r?"text-ink":"text-muted-foreground"),
+              "data-active":r?"true":"false",
               children:[
                 (0,a.jsxs)("span",{
                   "data-source-location":"src/components/app/app-shell.tsx:93:17","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":93,"columnNumber":17,"endLine":98,"endColumn":24,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":93,"column":22}],"hasChildren":true,"parentElement":"Link"}',"data-element-type":"span","data-line-number":"93","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"93","data-real-column":"17","data-injected-source":"enter-next",
@@ -93,19 +115,15 @@ export default e=>{
                     }),
                     ("/messages"===(s=t.href)?c:"/invites"===s?m:0)>0?(0,a.jsx)("span",{
                       "data-source-location":"src/components/app/app-shell.tsx:96:21","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":96,"columnNumber":21,"endLine":96,"endColumn":97,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":96,"column":26}],"hasChildren":false,"parentElement":null}',"data-element-type":"span","data-line-number":"96","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"96","data-real-column":"21","data-injected-source":"enter-next",
-                      className:"absolute -right-2 -top-1 size-1.5 rounded-full bg-flame"
+                      className:"nav-dock-notification"
                     }):null
                   ]
                 }),
                 (0,a.jsx)("span",{
                   "data-source-location":"src/components/app/app-shell.tsx:99:17","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":99,"columnNumber":17,"endLine":99,"endColumn":77,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":99,"column":22}],"hasChildren":true,"parentElement":"Link"}',"data-element-type":"span","data-line-number":"99","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"99","data-real-column":"17","data-injected-source":"enter-next",
-                  className:"text-[10px] font-medium",
+                  className:(0,l.f)("nav-dock-label text-[10px] font-medium",r?"text-ink":"text-muted-foreground"),
                   children:t.label
                 }),
-                r?(0,a.jsx)("span",{
-                  "data-source-location":"src/components/app/app-shell.tsx:100:27","data-source-stack":'{"fileName":"src/components/app/app-shell.tsx","lineNumber":100,"columnNumber":27,"endLine":100,"endColumn":97,"elementType":"span","tagName":"span","attributes":[{"name":"className","hasValue":true,"line":100,"column":32}],"hasChildren":false,"parentElement":null}',"data-element-type":"span","data-line-number":"100","data-real-file":"src/components/app/app-shell.tsx","data-real-line":"100","data-real-column":"27","data-injected-source":"enter-next",
-                  className:"absolute -bottom-0.5 h-1 w-1 rounded-full bg-lime"
-                }):null
               ]
             })
           },t.href)

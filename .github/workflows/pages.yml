@@ -29,6 +29,8 @@ jobs:
         with:
           enablement: true
       - name: Build and verify
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
         run: |
           npm run build
           npm run check
