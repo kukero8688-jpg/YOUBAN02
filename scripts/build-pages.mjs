@@ -11,6 +11,20 @@ const cacheKey = process.env.PAGES_CACHE_KEY ?? process.env.GITHUB_SHA ?? 'local
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, { recursive: true });
 
+function findRoutes(directory, relativePath = '') {
+  const entries = readdirSync(directory);
+  const routes = entries.includes('index.html') ? [relativePath ? `/${relativePath}` : ''] : [];
+  for (const entry of entries) {
+    const path = join(directory, entry);
+    if (statSync(path).isDirectory()) {
+      routes.push(...findRoutes(path, relativePath ? `${relativePath}/${entry}` : entry));
+    }
+  }
+  return routes.filter(Boolean).sort((a, b) => b.length - a.length);
+}
+
+const routes = findRoutes(output);
+
 function updateStaticNavigation(html) {
   const navPattern = /<nav\b[^>]*aria-label="主要導覽"[^>]*>[\s\S]*?<\/nav>/;
   return html.replace(navPattern, (markup) => {
@@ -71,6 +85,13 @@ function rewrite(directory) {
         /((?:href|src)=["'][^"']*\/_next\/[^"'?]+)(["'])/g,
         (_, url, quote) => `${url}?v=${encodeURIComponent(cacheKey)}${quote}`,
       );
+    }
+    if (entry.endsWith('.html') || entry.endsWith('.txt')) {
+      for (const route of routes) {
+        prefixed = prefixed
+          .replaceAll(`"${route}`, `"${basePath}${route}`)
+          .replaceAll(`'${route}`, `'${basePath}${route}`);
+      }
     }
     prefixed = prefixed
       .replaceAll('"/favicon.ico"', `"${basePath}/favicon.ico"`)
