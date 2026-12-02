@@ -6,6 +6,7 @@ const project = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const source = join(project, 'dist');
 const output = join(project, 'dist-pages');
 const basePath = process.env.PAGES_BASE_PATH ?? '/YOUBAN_APP';
+const cacheKey = process.env.PAGES_CACHE_KEY ?? process.env.GITHUB_SHA ?? 'local';
 
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, { recursive: true });
@@ -26,6 +27,10 @@ function rewrite(directory) {
       prefixed = prefixed.replace(
         new RegExp(`(href|src)=(["'])\\/(?!\\/|${basePath.slice(1)}\\/)`, 'g'),
         `$1=$2${basePath}/`,
+      );
+      prefixed = prefixed.replace(
+        /((?:href|src)=["'][^"']*\/_next\/[^"'?]+)(["'])/g,
+        (_, url, quote) => `${url}?v=${encodeURIComponent(cacheKey)}${quote}`,
       );
     }
     prefixed = prefixed

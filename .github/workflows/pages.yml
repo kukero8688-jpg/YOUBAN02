@@ -31,6 +31,7 @@ jobs:
       - name: Build and verify
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          PAGES_CACHE_KEY: ${{ github.sha }}
         run: |
           npm run build
           npm run check
